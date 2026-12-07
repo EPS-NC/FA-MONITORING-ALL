@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring FA ALL Area</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js & DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Konfigurasi tema dasar hitam soft dan biru pekat/solid pada modul tanpa nuansa putih pucat atau efek neon
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pitch: '#12151C',
+                        card: '#1D4ED8',
+                        cardHover: '#1E40AF',
+                        borderSubtle: '#60A5FA',
+                        skySoft: '#1E3A8A',
+                        skyLight: '#1D4ED8',
+                        skyMid: '#2563EB',
+                        skyAccent: '#3B82F6',
+                        skyDeep: '#172554',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Penyelarasan angka tabular, latar dasar abu-abu terang lembut, dan biru solid pekat pada seluruh modul */
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #172554; }
+        ::-webkit-scrollbar-thumb { background: #3B82F6; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #60A5FA; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-accent {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+        }
+        .glass-card {
+            background: linear-gradient(165deg, #1E40AF 0%, #1D4ED8 55%, #1E3A8A 100%);
+            border: 1px solid #60A5FA;
+            color: #F8FAFC;
+        }
+        .module-header-grad {
+            background: linear-gradient(90deg, #172554 0%, #1E3A8A 55%, #1E40AF 100%);
+        }
+        .module-subpanel-grad {
+            background: linear-gradient(180deg, #172554 0%, #1E3A8A 100%);
+            border: 1px solid #3B82F6;
+        }
+        .sticky-col-left {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            background: linear-gradient(90deg, #172554 0%, #1E3A8A 100%);
+            color: #F8FAFC;
+        }
+        .sticky-col-right {
+            position: sticky;
+            right: 0;
+            z-index: 10;
+            background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 100%);
+            color: #F8FAFC;
+        }
+        tr:hover .sticky-col-left,
+        tr:hover .sticky-col-right {
+            background: linear-gradient(90deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="bg-[#12151C] text-slate-100 font-sans antialiased selection:bg-blue-700 selection:text-white min-h-screen flex flex-col">
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Header, Topmost PM Area Filter & Multi-Sheet Navigation -->
+    <header class="sticky top-0 z-30 bg-[#161A23] border-b border-slate-800">
+        <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-0">
+            <!-- Top Row: Title & Actions -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-11 rounded-xl bg-blue-950 border border-blue-500 px-1.5 py-1 flex items-center justify-center shrink-0" title="ABJ - Air Bersih Jakarta">
+                        <svg viewBox="0 0 140 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ABJ Air Bersih Jakarta">
+                            <defs>
+                                <linearGradient id="abjWaveGrad" x1="0%" y1="75%" x2="100%" y2="25%">
+                                    <stop offset="0%" stop-color="#93c5fd" />
+                                    <stop offset="55%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#1d4ed8" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M27 8 L45 64 L35 64 L27 38 L19 64 L9 64 Z" fill="#FFFFFF" />
+                            <path d="M51 8 H68 C76 8 81 12 81 19 C81 24 78 28 73 30 C79 32 83 37 83 44 C83 54 76 60 66 60 H51 V8 Z M60 16 V27 H67 C70 27 72 25 72 21.5 C72 18 70 16 67 16 H60 Z M60 35 V52 H66.5 C71 52 74 49 74 43.5 C74 38 71 35 66.5 35 H60 Z" fill="#FFFFFF" />
+                            <path d="M104 8 H114 V44 C114 55 107 61 96 61 C89 61 84 58 81 53 L88 47 C90 50 93 52 96.5 52 C101.5 52 104 49 104 43.5 V8 Z" fill="#FFFFFF" />
+                            <path d="M4 63 C22 44, 48 36, 74 34 C93 32.5, 107 26, 117 17 C115 26, 103 38, 77 42 C52 46, 28 53, 12 64 Z" fill="url(#abjWaveGrad)" />
+                            <text x="70" y="77" text-anchor="middle" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.4">Air Bersih Jakarta</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                                Monitoring FA ALL Area <span class="text-sky-300" id="headerPmSuffix">(All PM)</span>
+                            </h1>
+                            <span id="datasetSourceBadge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-blue-800 text-white border border-blue-400 tabular-nums">
+                                Menunggu Sync GSheet (0 FA)
+                            </span>
+                            <span class="px-2.5 py-0.5 text-[10px] font-semibold rounded-full bg-blue-900 text-sky-100 border border-blue-500" title="Area PCC / RCC (PM Pak Irsyad) otomatis dikecualikan dari seluruh perhitungan">
+                                15 Area • 4 PM (186 FA/hari)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                    <button type="button" onclick="syncConfiguredGoogleSheet(true)" id="btnSyncGsheetHeader" class="px-3 py-2 text-xs font-semibold rounded-xl bg-blue-900 hover:bg-blue-800 text-white border border-blue-400 transition flex items-center gap-1.5" title="Sinkronkan ulang data dari URL Google Sheets CSV">
+                        <svg id="iconSyncGsheet" class="w-3.5 h-3.5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span>Sync GSheet Live</span>
+                    </button>
+                    <button type="button" onclick="exportDashboardCSV()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-blue-700 text-white border border-sky-300 transition flex items-center gap-2" title="Download data dalam format CSV">
+                        <svg class="w-4 h-4 text-sky-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TOPMOST FILTER BAR: FILTER PM AREA PALING ATAS -->
+            <div class="py-2.5 px-3.5 mb-2 rounded-xl bg-gradient-to-r from-blue-950 via-blue-800 to-blue-700 border border-blue-400 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-100 flex items-center gap-1.5 mr-1">
+                        <svg class="w-3.5 h-3.5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Filter PM Area:
+                    </span>
+                    <div id="topPmFilterButtonsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span class="text-sky-200">Lokasi Area PM:</span>
+                    <span id="pmAreaScopeSummary" class="px-2.5 py-0.5 rounded-lg bg-blue-950 border border-blue-400 text-white font-semibold">15 Lokasi (4 PM)</span>
+                </div>
+            </div>
+
+            <!-- Workbook Sheet Tabs -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto pt-1" aria-label="Sheet Navigation">
+                <button type="button" onclick="switchSheet('pivot')" id="sheetTab-pivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-500 bg-blue-800 text-white flex items-center gap-2 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+                    <span>Dashboard Analisa &amp; Tren</span>
+                </button>
+                <button type="button" onclick="switchSheet('pendingPivot')" id="sheetTab-pendingPivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition">
+                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                    <span>Analisa Pending Status 2</span>
+                </button>
+                <button type="button" onclick="switchSheet('explorer')" id="sheetTab-explorer" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span>Tampilan data detail</span>
+                    <span id="explorerRowBadge" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-blue-800 text-white border border-blue-400">Data</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 1: DASHBOARD ANALISA & TREN                                     -->
+    <!-- ===================================================================== -->
+    <main id="sheetView-pivot" class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#12151C]">
+
+        <!-- Dynamic Bisnis Area Location Filter Bar -->
+        <section class="glass-card rounded-2xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="globalAreaFilterContainer"></div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-950 text-white border border-blue-400 active-pm-badge">(All PM)</span>
+                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-700 text-white border border-sky-300 active-area-badge">(All 15 Area)</span>
+            </div>
+        </section>
+
+        <!-- KPI Quick Strip -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="kpiCards"></section>
+
+        <!-- SECTION 1: RINGKASAN PIVOT FA DITERIMA PCS - DJP (3 CARDS) -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5">
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                    <div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Keseluruhan / All</span>
+                        <h2 class="text-sm font-bold text-white">FA DITERIMA</h2>
+                    </div>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-900 border border-blue-400 text-white font-semibold">All Time</span>
+                </div>
+                <div class="overflow-x-auto flex-1 bg-blue-950">
+                    <table class="w-full text-xs text-left border-collapse tabular-nums" id="tableOverall"></table>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                    <div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Periode Historis</span>
+                        <h2 class="text-sm font-bold text-white">FA DITERIMA (&lt; 2026)</h2>
+                    </div>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-900 border border-blue-400 text-white font-semibold">&lt;2026</span>
+                </div>
+                <div class="overflow-x-auto flex-1 bg-blue-950">
+                    <table class="w-full text-xs text-left border-collapse tabular-nums" id="tablePre2026"></table>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                    <div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Periode Berjalan</span>
+                        <h2 class="text-sm font-bold text-white">FA DITERIMA (TAHUN 2026)</h2>
+                    </div>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-700 border border-sky-300 text-white font-semibold">2026</span>
+                </div>
+                <div class="overflow-x-auto flex-1 bg-blue-950">
+                    <table class="w-full text-xs text-left border-collapse tabular-nums" id="table2026"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MATRIKS HARIAN FA DITERIMA & DIKERJAKAN (1 - 31) -->
+        <section class="glass-card rounded-2xl overflow-hidden">
+            <div class="p-4 sm:px-6 border-b border-blue-400/50 flex flex-col xl:flex-row xl:items-center justify-between gap-4 module-header-grad">
+                <div>
+                    <h2 class="text-base font-bold text-white" id="matrixMainTitle">MATRIKS HARIAN FA DITERIMA &amp; DIKERJAKAN (2026)</h2>
+                    <p class="text-xs text-sky-200 mt-0.5">Distribusi harian tanggal 1 – 31 per Bisnis Area • Gradasi biru pekat beban harian</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="inline-flex p-1 rounded-xl bg-blue-950 border border-blue-500">
+                        <button type="button" onclick="setMatrixMetric('diterima')" id="btnMetricDiterima" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-white border border-sky-300">
+                            FA Diterima
+                        </button>
+                        <button type="button" onclick="setMatrixMetric('dikerjakan')" id="btnMetricDikerjakan" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800">
+                            FA Dikerjakan
+                        </button>
+                        <button type="button" onclick="setMatrixMetric('both')" id="btnMetricBoth" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800">
+                            Tampilkan Keduanya (Stacked)
+                        </button>
+                    </div>
+
+                    <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-blue-950 border border-blue-500">
+                        <select id="matrixMonthSelect" onchange="setMatrixMonth(parseInt(this.value, 10))" class="bg-blue-900 text-white text-xs font-medium rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                            <option value="1">1 - Januari</option>
+                            <option value="2">2 - Februari</option>
+                            <option value="3">3 - Maret</option>
+                            <option value="4">4 - April</option>
+                            <option value="5">5 - Mei</option>
+                            <option value="6">6 - Juni</option>
+                            <option value="7">7 - Juli</option>
+                            <option value="8">8 - Agustus</option>
+                            <option value="9">9 - September</option>
+                            <option value="10">10 - Oktober</option>
+                            <option value="11" selected>11 - November</option>
+                            <option value="12">12 - Desember</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dailyMatrixContainer" class="divide-y divide-blue-700/60"></div>
+
+            <div class="px-4 py-2.5 bg-blue-950 border-t border-blue-500/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-100">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-800 border border-blue-400 inline-block"></span> Rendah</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 border border-sky-300 inline-block"></span> Menengah</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400 border border-sky-200 inline-block"></span> Tinggi</span>
+                </div>
+                <span>Geser tabel ke kanan/kiri untuk melihat tanggal 1 – 31 &rarr;</span>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROGRESS BULANAN, MINGGUAN, HARIAN & MODUL D TARGET HARIAN -->
+        <section class="space-y-4">
+            <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-950 border border-blue-400 flex items-center justify-center text-sky-200 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Slicer Bisnis Area (Lokasi Milik PM Aktif)</h3>
+                        <p class="text-xs text-sky-200">Menampilkan lokasi bisnis area sesuai PM terpilih untuk Progress Bulanan, Mingguan, dan Harian</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="slicerButtonsContainer"></div>
+            </div>
+
+            <!-- Module A: Progress Bulanan 2026 -->
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul A • Month Date (Jan – Des 2026)</span>
+                        <h3 class="text-base font-bold text-white">PROGRESS BULANAN 2026</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-sky-100 font-medium">PM &amp; Area:</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white text-xs font-semibold active-pm-badge">(All PM)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge">(All 15 Area)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div class="lg:col-span-4 xl:col-span-3 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
+                        <div class="overflow-y-auto max-h-[340px] flex-1 bg-blue-950">
+                            <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressMonthly"></table>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 xl:col-span-9 module-subpanel-grad rounded-xl p-4 flex flex-col justify-between min-h-[320px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-white">Grafik Count of FA ID Selesai Dikerjakan per Bulan (2026)</span>
+                            <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="monthlyTotalLabel">Grand Total: 0</span>
+                        </div>
+                        <div class="relative flex-1 w-full min-h-[260px]">
+                            <canvas id="chartMonthly"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module B & Module C Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                <div class="xl:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col">
+                    <div class="flex items-start justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul B • Kolom MINGGUAN (2026)</span>
+                            <h3 class="text-base font-bold text-white">PROGRESS MINGGUAN 2026</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
+                    </div>
+
+                    <div class="space-y-4 flex-1 flex flex-col">
+                        <div class="module-subpanel-grad rounded-xl overflow-hidden">
+                            <div class="overflow-y-auto max-h-[220px] bg-blue-950">
+                                <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressWeekly"></table>
+                            </div>
+                        </div>
+                        <div class="module-subpanel-grad rounded-xl p-3.5 flex-1 flex flex-col min-h-[240px]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-white">Tren Interval Mingguan</span>
+                                <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="weeklyTotalLabel">Grand Total: 0</span>
+                            </div>
+                            <div class="relative flex-1 w-full min-h-[190px]">
+                                <canvas id="chartWeekly"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module C: Progress Harian (Pure Line Chart #chartDaily) -->
+                <div class="xl:col-span-7 glass-card rounded-2xl p-4 sm:p-6 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul C • Tgl Work Date (1 – 31)</span>
+                            <h3 class="text-base font-bold text-white">PROGRESS HARIAN 2026</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="dailyTrendMonthSelect" onchange="setDailyTrendMonth(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                                <option value="1">1 - Januari</option>
+                                <option value="2">2 - Februari</option>
+                                <option value="3">3 - Maret</option>
+                                <option value="4">4 - April</option>
+                                <option value="5">5 - Mei</option>
+                                <option value="6">6 - Juni</option>
+                                <option value="7">7 - Juli</option>
+                                <option value="8">8 - Agustus</option>
+                                <option value="9">9 - September</option>
+                                <option value="10">10 - Oktober</option>
+                                <option value="11" selected>11 - November</option>
+                                <option value="12">12 - Desember</option>
+                            </select>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 items-stretch">
+                        <div class="md:col-span-4 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
+                            <div class="overflow-y-auto max-h-[350px] flex-1 bg-blue-950">
+                                <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressDaily"></table>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8 module-subpanel-grad rounded-xl p-3.5 flex flex-col min-h-[290px]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-white" id="dailyChartSubtitle">Grafik Tgl Work Date (November 2026)</span>
+                                <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="dailyTotalLabel">Grand Total: 0</span>
+                            </div>
+                            <div class="relative flex-1 w-full min-h-[235px]">
+                                <canvas id="chartDaily"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module D: Hasil Harian vs Target Harian -->
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-blue-400/50">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul D • Realisasi Selesai Dikerjakan vs Target Harian</span>
+                        <h3 class="text-base font-bold text-white">HASIL HARIAN VS TARGET HARIAN PER BISNIS AREA</h3>
+                        <p class="text-xs text-sky-100 mt-0.5" id="dailyTargetSubDescription">Perbandingan capaian harian terhadap target harian (186 FA/hari total 15 area aktif, non-RCC)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="dailyTargetMonthSelect" onchange="setDailyTargetMonth(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                            <option value="1">1 - Januari</option>
+                            <option value="2">2 - Februari</option>
+                            <option value="3">3 - Maret</option>
+                            <option value="4">4 - April</option>
+                            <option value="5">5 - Mei</option>
+                            <option value="6">6 - Juni</option>
+                            <option value="7">7 - Juli</option>
+                            <option value="8">8 - Agustus</option>
+                            <option value="9">9 - September</option>
+                            <option value="10">10 - Oktober</option>
+                            <option value="11" selected>11 - November</option>
+                            <option value="12">12 - Desember</option>
+                        </select>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-mono font-semibold" id="dailyTargetRateBadge">Target: 186 FA/hari</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white text-xs font-semibold" id="dailyTargetAreaBadge">(All 15 Area)</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                    <span class="text-xs font-semibold text-white">Filter Target per Area Bisnis (PM Aktif):</span>
+                    <div class="flex flex-wrap items-center gap-1.5" id="dailyTargetAreaButtonsContainer"></div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4" id="dailyTargetKpiStrip"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div class="lg:col-span-4 xl:col-span-3 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
+                        <div class="overflow-y-auto max-h-[360px] flex-1 bg-blue-950">
+                            <table class="w-full text-xs border-collapse tabular-nums" id="tableDailyVsTarget"></table>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 xl:col-span-9 module-subpanel-grad rounded-xl p-4 flex flex-col justify-between min-h-[340px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold text-white" id="dailyTargetChartSubtitle">Perbandingan Realisasi Selesai Dikerjakan vs Garis Target Harian (November 2026)</span>
+                            <div class="flex items-center gap-3 text-[11px] font-medium">
+                                <span class="flex items-center gap-1.5 text-white"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400 border border-sky-200 inline-block"></span> Tercapai (&ge; Target)</span>
+                                <span class="flex items-center gap-1.5 text-sky-200"><span class="w-2.5 h-2.5 rounded-sm bg-blue-700 border border-blue-400 inline-block"></span> Di Bawah Target</span>
+                                <span class="flex items-center gap-1.5 text-sky-100"><span class="w-3 h-0.5 bg-sky-300 inline-block"></span> Target Harian</span>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 w-full min-h-[275px]">
+                            <canvas id="chartDailyTarget"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 2: ANALISA PENDING STATUS 2 ONLY (NO KPI STRIP, NO NOTE)        -->
+    <!-- ===================================================================== -->
+    <main id="sheetView-pendingPivot" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#12151C]">
+        <section class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="ppAreaButtonsContainer"></div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative min-w-[230px]">
+                    <input type="text" id="ppSearchInput" oninput="renderPendingStatus2Sheet()" placeholder="Cari Pending Status 2..." class="w-full bg-blue-950 text-white placeholder-sky-300 text-xs rounded-xl pl-3 pr-8 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <button type="button" onclick="document.getElementById('ppSearchInput').value=''; renderPendingStatus2Sheet();" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sky-200 hover:text-white text-xs" title="Hapus pencarian">✕</button>
+                </div>
+                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-blue-950 text-white border border-blue-400 active-pm-badge">(All PM)</span>
+                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-blue-700 text-white border border-sky-300 active-area-badge">(All 15 Area)</span>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-2xl overflow-hidden">
+            <div class="px-4 sm:px-6 py-3.5 border-b border-blue-400/50 flex flex-wrap items-center justify-between gap-2 module-header-grad">
+                <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Analisa Kendala Pending</span>
+                    <h2 class="text-sm sm:text-base font-bold text-white">ANALISA PENDING STATUS 2 × BISNIS AREA</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="ppPendingTotalBadge" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-blue-900 text-white border border-blue-400">Total: 0 FA</span>
+                    <button type="button" onclick="exportPendingStatus2CSV()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-950 hover:bg-blue-800 text-white border border-blue-400 transition">
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto max-h-[540px] bg-blue-950">
+                <table class="w-full text-xs text-left border-collapse tabular-nums" id="tablePivotPendingStatus2"></table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 3: TAMPILAN DATA DETAIL (WITHOUT NOTE COLUMN OR FILTER)         -->
+    <!-- ===================================================================== -->
+    <main id="sheetView-explorer" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5 flex-1 bg-[#12151C]">
+        <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-white">Tampilan data detail</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="resetExplorerFilters()" class="px-3 py-2 text-xs font-semibold rounded-xl bg-blue-950 hover:bg-blue-800 text-white border border-blue-400 transition">
+                        Reset Filter
+                    </button>
+                    <button type="button" onclick="exportFilteredExplorerCSV()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-blue-700 text-white border border-sky-300 transition">
+                        Export Hasil Filter CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                <input type="text" id="expSearchInput" oninput="applyExplorerFilters()" placeholder="Cari FA ID, Nomen, Nama, Alamat..." class="bg-blue-950 text-white placeholder-sky-300 text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                <select id="expPmFilter" onchange="onExplorerPmChange(this.value)" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <option value="ALL">PM AREA (All PM)</option>
+                    <option value="Aripin">PM Aripin</option>
+                    <option value="Acim">PM Acim</option>
+                    <option value="Yaskur">PM Yaskur</option>
+                    <option value="Ramdhani">PM Ramdhani</option>
+                </select>
+                <select id="expAreaFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <option value="ALL">AREA BUSINESS (Semua)</option>
+                </select>
+                <select id="expFaStatusFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <option value="ALL">FA STATUS 2 (Semua)</option>
+                </select>
+                <select id="expStatusFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <option value="ALL">PENDING STATUS 2 (Semua)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto max-h-[600px] bg-blue-950">
+                <table class="w-full text-xs text-left border-collapse tabular-nums">
+                    <thead class="sticky top-0 z-10 bg-blue-900 border-b border-blue-500 text-[11px] uppercase text-sky-100">
+                        <tr>
+                            <th class="px-3.5 py-3 font-semibold">FA ID</th>
+                            <th class="px-3.5 py-3 font-semibold">NOMEN</th>
+                            <th class="px-3.5 py-3 font-semibold">ENTITY NAME</th>
+                            <th class="px-3.5 py-3 font-semibold min-w-[200px]">ADDRESS</th>
+                            <th class="px-3.5 py-3 text-center font-semibold">GMAP</th>
+                            <th class="px-3.5 py-3 font-semibold">PM AREA</th>
+                            <th class="px-3.5 py-3 font-semibold">AREA BUSINESS</th>
+                            <th class="px-3.5 py-3 font-semibold">SUBKON 2</th>
+                            <th class="px-3.5 py-3 font-semibold">FA STATUS 2</th>
+                            <th class="px-3.5 py-3 font-semibold">PERIODE</th>
+                            <th class="px-3.5 py-3 font-semibold">RECEIVED DT</th>
+                            <th class="px-3.5 py-3 font-semibold">WORK DATE</th>
+                            <th class="px-3.5 py-3 font-semibold">MINGGUAN</th>
+                            <th class="px-3.5 py-3 font-semibold">PENDING STATUS 2</th>
+                        </tr>
+                    </thead>
+                    <tbody id="explorerTableBody" class="divide-y divide-blue-800/70"></tbody>
+                </table>
+            </div>
+            <div class="px-4 py-3 bg-blue-900 border-t border-blue-500 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span id="explorerPaginationInfo" class="text-sky-100">Menampilkan 0 - 0 dari 0 baris</span>
+                <div class="flex items-center gap-2">
+                    <select onchange="changeExplorerPageSize(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs rounded-lg px-2 py-1 border border-blue-400">
+                        <option value="25" selected>25 / hal</option>
+                        <option value="50">50 / hal</option>
+                        <option value="100">100 / hal</option>
+                    </select>
+                    <button id="btnExpFirst" type="button" onclick="goExplorerPage(1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&laquo;</button>
+                    <button id="btnExpPrev" type="button" onclick="goExplorerPage(explorerState.page - 1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&lsaquo;</button>
+                    <span id="expPageIndicator" class="font-mono text-white px-1">Hal 1 / 1</span>
+                    <button id="btnExpNext" type="button" onclick="goExplorerPage(explorerState.page + 1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&rsaquo;</button>
+                    <button id="btnExpLast" type="button" onclick="goExplorerPage(999999)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&raquo;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-[#161A23] mt-10">
+        <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center text-xs text-slate-300 font-medium">
+            <span>create by : @Eko_Puji_Saputro</span>
+        </div>
+    </footer>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        try {
+            if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+            }
+        } catch (err) {
+            console.warn('ChartDataLabels skipped:', err);
+        }
+
+        // =========================================================================
+        // 1. PEMETAAN PM, 15 AREA BISNIS AKTIF (TANPA RCC / IRSYAD) & TARGET HARIAN
+        // =========================================================================
+        const PM_LIST = ["Aripin", "Acim", "Yaskur", "Ramdhani"];
+
+        const PM_AREA_MAPPING = {
+            "Aripin": [
+                "Cengkareng",
+                "Dharmawangsa",
+                "Jatibaru",
+                "Perdana",
+                "Pondok Indah Bintaro",
+                "Semanan"
+            ],
+            "Acim": [
+                "Dewaruci",
+                "Kelapa Gading",
+                "Muara Karang",
+                "Senen",
+                "Sunter",
+                "Yos Sudarso"
+            ],
+            "Yaskur": [
+                "Gudang Air"
+            ],
+            "Ramdhani": [
+                "Klender",
+                "Pulomas"
+            ]
+        };
+
+        const CANONICAL_AREAS = PM_LIST.flatMap(pm => PM_AREA_MAPPING[pm]);
+
+        const AREA_TO_PM = {};
+        PM_LIST.forEach(pm => {
+            PM_AREA_MAPPING[pm].forEach(area => {
+                AREA_TO_PM[area] = pm;
+            });
+        });
+
+        // Target harian resmi per Bisnis Area (Total 15 area aktif = 186 FA/hari; RCC / Irsyad dikecualikan)
+        const DAILY_TARGET_BY_AREA = {
+            "Cengkareng": 19,
+            "Dewaruci": 12,
+            "Dharmawangsa": 4,
+            "Gudang Air": 48,
+            "Jatibaru": 2,
+            "Kelapa Gading": 10,
+            "Klender": 19,
+            "Muara Karang": 11,
+            "Perdana": 4,
+            "Pondok Indah Bintaro": 4,
+            "Pulomas": 17,
+            "Semanan": 11,
+            "Senen": 7,
+            "Sunter": 6,
+            "Yos Sudarso": 12
+        };
+
+        const MONTH_NAMES_ID = [
+            "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+
+        const GSHEET_DOC_ID = "13YvMyPsbz7qJ0pX88ZvsLnViTWeP68Kyz5JJvHgFgLE";
+        const GSHEET_TAB_GID = "377261709";
+        const DEFAULT_GSHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${GSHEET_DOC_ID}/export?format=csv&gid=${GSHEET_TAB_GID}`;
+        const FALLBACK_GVIZ_CSV_URL = `https://docs.google.com/spreadsheets/d/${GSHEET_DOC_ID}/gviz/tq?tqx=out:csv&gid=${GSHEET_TAB_GID}`;
+        const STORAGE_KEY_GSHEET_URL = "fa_all_area_gsheet_csv_url_v1";
+
+        function getSavedGsheetUrl() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_GSHEET_URL) || DEFAULT_GSHEET_CSV_URL;
+            } catch (_) {
+                return DEFAULT_GSHEET_CSV_URL;
+            }
+        }
+
+        function saveGsheetUrl(url) {
+            try {
+                if (url && url.trim()) localStorage.setItem(STORAGE_KEY_GSHEET_URL, url.trim());
+            } catch (_) {}
+        }
+
+        function createEmptyMatrix31() {
+            const obj = {};
+            CANONICAL_AREAS.forEach(a => { obj[a] = new Array(31).fill(0); });
+            return obj;
+        }
+
+        function isExcludedRccOrIrsyad(areaText, pmText = '') {
+            const a = String(areaText || '').trim().toLowerCase();
+            const p = String(pmText || '').trim().toLowerCase();
+            if (/\b(rcc|pcc)\b/.test(a) || a.includes('rcc') || a.includes('pcc')) return true;
+            if (p.includes('irsyad')) return true;
+            return false;
+        }
+
+        function normalizeBusinessArea(raw) {
+            if (!raw) return null;
+            const cleaned = String(raw).trim().replace(/\s+/g, ' ').toLowerCase();
+            if (!cleaned || cleaned === '-') return null;
+            if (isExcludedRccOrIrsyad(cleaned)) return null;
+
+            if (cleaned.includes('cengkareng')) return 'Cengkareng';
+            if (cleaned.includes('dewaruci')) return 'Dewaruci';
+            if (cleaned.includes('dharmawangsa')) return 'Dharmawangsa';
+            if (cleaned.includes('gudang air') || cleaned.includes('gudang_air')) return 'Gudang Air';
+            if (cleaned.includes('jatibaru') || cleaned.includes('jati baru')) return 'Jatibaru';
+            if (cleaned.includes('kelapa gading') || cleaned.includes('kelapa_gading')) return 'Kelapa Gading';
+            if (cleaned.includes('klender')) return 'Klender';
+            if (cleaned.includes('muara karang') || cleaned.includes('muara_karang')) return 'Muara Karang';
+            if (cleaned.includes('perdana')) return 'Perdana';
+            if (cleaned.includes('pondok') && cleaned.includes('bintaro')) return 'Pondok Indah Bintaro';
+            if (cleaned.includes('pulomas')) return 'Pulomas';
+            if (cleaned.includes('semanan')) return 'Semanan';
+            if (cleaned.includes('senen')) return 'Senen';
+            if (cleaned.includes('sunter')) return 'Sunter';
+            if (cleaned.includes('yos sudarso') || cleaned.includes('yos_sudarso')) return 'Yos Sudarso';
+            return null;
+        }
+
+        // =========================================================================
+        // 2. DATASET AWAL KOSONG / 0 SEBELUM SYNC GOOGLE SHEETS (15 AREA AKTIF)
+        // =========================================================================
+        function buildEmbeddedDataset() {
+            const pre2026 = {};
+            const year2026 = {};
+            const diterimaByMonth = {};
+            const dikerjakanByMonth = {};
+            const weeklyByArea = {};
+
+            for (let m = 1; m <= 12; m++) {
+                diterimaByMonth[m] = createEmptyMatrix31();
+                dikerjakanByMonth[m] = createEmptyMatrix31();
+            }
+
+            CANONICAL_AREAS.forEach(area => {
+                pre2026[area] = { canceled: 0, pending: 0, selesai: 0 };
+                year2026[area] = { canceled: 0, pending: 0, selesai: 0 };
+                weeklyByArea[area] = [0];
+            });
+
+            return {
+                isCustom: false,
+                totalRows: 0,
+                diagnostics: "Belum Sync Google Sheets (Data Awal 0)",
+                pre2026,
+                year2026,
+                diterimaByMonth,
+                dikerjakanByMonth,
+                weeklyLabels: ["Belum ada data (Sync GSheet)"],
+                weeklyByArea,
+                rawRows: [],
+                isSampleExplorer: false
+            };
+        }
+
+        // =========================================================================
+        // 3. RUNTIME STATE, CHARTS & SHARED HELPERS
+        // =========================================================================
+        let appData = buildEmbeddedDataset();
+        const charts = {
+            monthly: null,
+            weekly: null,
+            daily: null,
+            dailyTarget: null
+        };
+
+        const state = {
+            activeSheet: 'pivot',
+            selectedPm: 'ALL',
+            selectedAreas: [],
+            matrixMetric: 'diterima',
+            matrixMonth: 11,
+            dailyTrendMonth: 11,
+            dailyTargetMonth: 11,
+            dailyTargetArea: 'ALL'
+        };
+
+        const explorerState = {
+            search: '',
+            pm: 'ALL',
+            area: 'ALL',
+            faStatus: 'ALL',
+            status: 'ALL',
+            filteredRows: [],
+            page: 1,
+            pageSize: 25
+        };
+
+        function fmt(num) {
+            const n = Number(num);
+            if (!Number.isFinite(n)) return '0';
+            return Math.round(n).toLocaleString('id-ID');
+        }
+
+        function getAreasForPm(pmKey) {
+            if (!pmKey || pmKey === 'ALL') return [...CANONICAL_AREAS];
+            return [...(PM_AREA_MAPPING[pmKey] || [])];
+        }
+
+        function getActiveAreas() {
+            const pmAreas = getAreasForPm(state.selectedPm);
+            if (!Array.isArray(state.selectedAreas) || state.selectedAreas.length === 0) {
+                return pmAreas;
+            }
+            const validSelected = state.selectedAreas.filter(a => pmAreas.includes(a));
+            return validSelected.length > 0 ? validSelected : pmAreas;
+        }
+
+        function getSelectedPmLabel() {
+            return state.selectedPm === 'ALL' ? '(All PM)' : `PM ${state.selectedPm}`;
+        }
+
+        function getActiveAreaLabel() {
+            const pmAreas = getAreasForPm(state.selectedPm);
+            const active = getActiveAreas();
+            if (state.selectedAreas.length === 0 || active.length === pmAreas.length) {
+                return `(All ${pmAreas.length} Area)`;
+            }
+            if (active.length === 1) return active[0];
+            return `(${active.length} Area)`;
+        }
+
+        function getDailyTargetForArea(areaName) {
+            return Number(DAILY_TARGET_BY_AREA[areaName] || 0);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorCls = type === 'error'
+                ? 'bg-rose-950 border-rose-400 text-rose-100'
+                : type === 'success'
+                ? 'bg-blue-900 border-sky-300 text-white'
+                : 'bg-blue-950 border-blue-400 text-sky-100';
+
+            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-medium shadow-lg transition-all duration-300 ${colorCls}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function switchSheet(sheetKey) {
+            state.activeSheet = sheetKey;
+            const views = {
+                pivot: document.getElementById('sheetView-pivot'),
+                pendingPivot: document.getElementById('sheetView-pendingPivot'),
+                explorer: document.getElementById('sheetView-explorer')
+            };
+            const tabs = {
+                pivot: document.getElementById('sheetTab-pivot'),
+                pendingPivot: document.getElementById('sheetTab-pendingPivot'),
+                explorer: document.getElementById('sheetTab-explorer')
+            };
+
+            Object.entries(views).forEach(([k, el]) => {
+                if (!el) return;
+                if (k === sheetKey) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            Object.entries(tabs).forEach(([k, btn]) => {
+                if (!btn) return;
+                if (k === sheetKey) {
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-500 bg-blue-800 text-white flex items-center gap-2 whitespace-nowrap';
+                } else {
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition';
+                }
+            });
+
+            if (sheetKey === 'pivot') {
+                renderTopSection();
+                renderDailyMatrixSection();
+                renderAllProgressModules();
+            } else if (sheetKey === 'pendingPivot') {
+                renderPendingStatus2Sheet();
+            } else if (sheetKey === 'explorer') {
+                populateExplorerDropdowns();
+                applyExplorerFilters();
+            }
+        }
+
+        function buildGoogleMapsUrl(row) {
+            const rawGmap = String((row && row.gmap) || '').trim();
+            if (/^https?:\/\//i.test(rawGmap)) return rawGmap;
+            const parts = [row && row.address, row && row.area, 'Jakarta'].filter(p => p && String(p).trim() && String(p).trim() !== '-');
+            if (parts.length === 0) return '';
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parts.join(', '))}`;
+        }
+
+        function buildGmapButton(row) {
+            const url = buildGoogleMapsUrl(row);
+            if (!url) return '<span class="text-blue-400/60">-</span>';
+            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-0.5 rounded bg-blue-800 hover:bg-blue-700 text-sky-100 hover:text-white border border-blue-400 text-[10px] font-semibold transition">Maps</a>`;
+        }
+
+        function upsertChart(key, canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || typeof Chart === 'undefined') return;
+            if (charts[key]) charts[key].destroy();
+            charts[key] = new Chart(canvas.getContext('2d'), config);
+        }
+
+        // =========================================================================
+        // 4. TOP PM FILTER BAR & DYNAMIC LOCATION SLICERS
+        // =========================================================================
+        function renderTopPmFilterBar() {
+            const container = document.getElementById('topPmFilterButtonsContainer');
+            if (!container) return;
+
+            const allCls = state.selectedPm === 'ALL'
+                ? 'bg-blue-600 text-white font-bold border-sky-200'
+                : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500 font-medium';
+
+            const pmBtns = PM_LIST.map(pm => {
+                const active = state.selectedPm === pm;
+                const count = (PM_AREA_MAPPING[pm] || []).length;
+                const cls = active
+                    ? 'bg-blue-600 text-white font-bold border-sky-200'
+                    : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500 font-medium';
+                const safePm = pm.replace(/'/g, "\\'");
+                return `<button type="button" onclick="setSelectedPm('${safePm}')" class="px-3.5 py-1.5 rounded-xl text-xs border transition inline-flex items-center gap-1.5 ${cls}">
+                    <span>PM ${pm}</span>
+                    <span class="text-[10px] font-mono text-sky-200">(${count})</span>
+                </button>`;
+            }).join('');
+
+            container.innerHTML = `
+                <button type="button" onclick="setSelectedPm('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs border transition inline-flex items-center gap-1.5 ${allCls}">
+                    <span>(All PM)</span>
+                    <span class="text-[10px] font-mono text-sky-200">(15)</span>
+                </button>
+                ${pmBtns}
+            `;
+
+            const suffixEl = document.getElementById('headerPmSuffix');
+            if (suffixEl) suffixEl.textContent = getSelectedPmLabel();
+
+            const scopeEl = document.getElementById('pmAreaScopeSummary');
+            if (scopeEl) {
+                const pmAreas = getAreasForPm(state.selectedPm);
+                scopeEl.textContent = state.selectedPm === 'ALL'
+                    ? '15 Lokasi (Aripin, Acim, Yaskur, Ramdhani)'
+                    : `${pmAreas.length} Lokasi: ${pmAreas.join(', ')}`;
+            }
+
+            const expPmSel = document.getElementById('expPmFilter');
+            if (expPmSel && expPmSel.value !== state.selectedPm) {
+                expPmSel.value = state.selectedPm;
+                syncExplorerAreaDropdown(state.selectedPm);
+            }
+        }
+
+        function setSelectedPm(pmKey) {
+            state.selectedPm = pmKey;
+            state.selectedAreas = [];
+            state.dailyTargetArea = 'ALL';
+
+            syncExplorerAreaDropdown(pmKey);
+            const expPmSel = document.getElementById('expPmFilter');
+            if (expPmSel) expPmSel.value = pmKey;
+            const expAreaSel = document.getElementById('expAreaFilter');
+            if (expAreaSel) expAreaSel.value = 'ALL';
+
+            renderTopPmFilterBar();
+            renderSlicers();
+            renderTopSection();
+            renderDailyMatrixSection();
+            renderAllProgressModules();
+            renderPendingStatus2Sheet();
+            applyExplorerFilters();
+        }
+
+        function toggleAreaSelection(areaKey) {
+            if (areaKey === 'ALL') {
+                state.selectedAreas = [];
+            } else {
+                const allowed = getAreasForPm(state.selectedPm);
+                if (!allowed.includes(areaKey)) return;
+                const idx = state.selectedAreas.indexOf(areaKey);
+                if (idx >= 0) state.selectedAreas.splice(idx, 1);
+                else state.selectedAreas.push(areaKey);
+                if (state.selectedAreas.length === allowed.length) state.selectedAreas = [];
+            }
+            renderSlicers();
+            renderTopSection();
+            renderDailyMatrixSection();
+            renderAllProgressModules();
+            renderPendingStatus2Sheet();
+        }
+
+        function renderSlicers() {
+            const pmAreas = getAreasForPm(state.selectedPm);
+            const isAllActive = state.selectedAreas.length === 0;
+
+            const buildAreaButtons = (isTargetBar = false) => {
+                const allBtnCls = isTargetBar
+                    ? (state.dailyTargetArea === 'ALL'
+                        ? 'bg-blue-600 text-white font-bold border-sky-200'
+                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500')
+                    : (isAllActive
+                        ? 'bg-blue-600 text-white font-semibold border-sky-200'
+                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500');
+
+                const allTargetSum = pmAreas.reduce((s, a) => s + getDailyTargetForArea(a), 0);
+                const allBtnHtml = isTargetBar
+                    ? `<button type="button" onclick="setDailyTargetArea('ALL')" class="px-3 py-1.5 rounded-xl text-xs border transition ${allBtnCls}">Semua (${allTargetSum}/hr)</button>`
+                    : `<button type="button" onclick="toggleAreaSelection('ALL')" class="px-3 py-1.5 rounded-xl text-xs border transition ${allBtnCls}">Semua (${pmAreas.length})</button>`;
+
+                const areaBtnsHtml = pmAreas.map(area => {
+                    const safeArea = area.replace(/'/g, "\\'");
+                    if (isTargetBar) {
+                        const active = state.dailyTargetArea === area;
+                        const cls = active
+                            ? 'bg-blue-600 text-white font-bold border-sky-200'
+                            : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500';
+                        return `<button type="button" onclick="setDailyTargetArea('${safeArea}')" class="px-2.5 py-1.5 rounded-xl text-xs border transition ${cls}">${area} (${getDailyTargetForArea(area)})</button>`;
+                    }
+                    const active = !isAllActive && state.selectedAreas.includes(area);
+                    const cls = active
+                        ? 'bg-blue-600 text-white font-semibold border-sky-200'
+                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500';
+                    return `<button type="button" onclick="toggleAreaSelection('${safeArea}')" class="px-2.5 py-1.5 rounded-xl text-xs border transition ${cls}">${area}</button>`;
+                }).join('');
+
+                return allBtnHtml + areaBtnsHtml;
+            };
+
+            ['globalAreaFilterContainer', 'slicerButtonsContainer', 'ppAreaButtonsContainer'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = buildAreaButtons(false);
+            });
+
+            const targetContainer = document.getElementById('dailyTargetAreaButtonsContainer');
+            if (targetContainer) targetContainer.innerHTML = buildAreaButtons(true);
+
+            const pmLbl = getSelectedPmLabel();
+            const areaLbl = getActiveAreaLabel();
+            document.querySelectorAll('.active-pm-badge').forEach(el => { el.textContent = pmLbl; });
+            document.querySelectorAll('.active-area-badge').forEach(el => { el.textContent = areaLbl; });
+        }
+
+        // =========================================================================
+        // 5. KPI CARDS & PIVOT TABLES (OVERALL, <2026, 2026)
+        // =========================================================================
+        function sumPeriodForAreas(periodObj, areas) {
+            return areas.reduce((acc, a) => {
+                const row = periodObj[a] || { canceled: 0, pending: 0, selesai: 0 };
+                acc.canceled += row.canceled || 0;
+                acc.pending += row.pending || 0;
+                acc.selesai += row.selesai || 0;
+                acc.total += (row.canceled || 0) + (row.pending || 0) + (row.selesai || 0);
+                return acc;
+            }, { canceled: 0, pending: 0, selesai: 0, total: 0 });
+        }
+
+        function renderPivotTable(tableId, periodObj, variant = 'overall') {
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            const areas = getActiveAreas();
+            const isOverall = variant === 'overall';
+
+            let rowsHtml = '';
+            areas.forEach(area => {
+                const r = periodObj[area] || { canceled: 0, pending: 0, selesai: 0 };
+                const rowTotal = (r.canceled || 0) + (r.pending || 0) + (r.selesai || 0);
+                if (isOverall) {
+                    rowsHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover bg-blue-950">
+                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${area}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(r.canceled)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(r.selesai)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(r.pending)}</td>
+                        <td class="px-3.5 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(rowTotal)}</td>
+                    </tr>`;
+                } else {
+                    rowsHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover bg-blue-950">
+                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${area}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(r.canceled)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(r.pending)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(r.selesai)}</td>
+                        <td class="px-3.5 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(rowTotal)}</td>
+                    </tr>`;
+                }
+            });
+
+            const tot = sumPeriodForAreas(periodObj, areas);
+            const pctC = tot.total ? ((tot.canceled / tot.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+            const pctS = tot.total ? ((tot.selesai / tot.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+            const pctP = tot.total ? ((tot.pending / tot.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+            const thead = `<tr class="bg-blue-900 text-[11px] uppercase tracking-wider text-sky-200 border-b border-blue-600">
+                <th class="px-3.5 py-2.5 font-semibold">Bisnis Area</th>
+                <th class="px-2.5 py-2.5 text-right font-semibold">Canceled</th>
+                ${isOverall
+                    ? '<th class="px-2.5 py-2.5 text-right font-semibold">Selesai Dikerjakan</th><th class="px-2.5 py-2.5 text-right font-semibold">Pending</th>'
+                    : '<th class="px-2.5 py-2.5 text-right font-semibold">Pending</th><th class="px-2.5 py-2.5 text-right font-semibold">Selesai Dikerjakan</th>'
+                }
+                <th class="px-3.5 py-2.5 text-right font-semibold text-white">Grand Total</th>
+            </tr>`;
+
+            const tfoot = isOverall
+                ? `<tr class="bg-blue-900 font-bold text-white border-t border-blue-500">
+                    <td class="px-3.5 py-2">Grand Total</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(tot.canceled)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(tot.selesai)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(tot.pending)}</td>
+                    <td class="px-3.5 py-2 text-right font-mono text-white">${fmt(tot.total)}</td>
+                </tr>
+                <tr class="bg-blue-800 font-semibold text-xs border-t border-blue-600">
+                    <td class="px-3.5 py-2 text-sky-100">Prosentase</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-rose-200">${pctC}%</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-100">${pctS}%</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-blue-100">${pctP}%</td>
+                    <td class="px-3.5 py-2 text-right font-mono text-white">100%</td>
+                </tr>`
+                : `<tr class="bg-blue-900 font-bold text-white border-t border-blue-500">
+                    <td class="px-3.5 py-2">Grand Total</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(tot.canceled)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(tot.pending)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(tot.selesai)}</td>
+                    <td class="px-3.5 py-2 text-right font-mono text-white">${fmt(tot.total)}</td>
+                </tr>`;
+
+            table.innerHTML = `<thead>${thead}</thead><tbody>${rowsHtml}</tbody><tfoot>${tfoot}</tfoot>`;
+        }
+
+        function renderTopSection() {
+            const areas = getActiveAreas();
+            const overallObj = {};
+            CANONICAL_AREAS.forEach(a => {
+                const p = appData.pre2026[a] || { canceled: 0, pending: 0, selesai: 0 };
+                const y = appData.year2026[a] || { canceled: 0, pending: 0, selesai: 0 };
+                overallObj[a] = {
+                    canceled: (p.canceled || 0) + (y.canceled || 0),
+                    pending: (p.pending || 0) + (y.pending || 0),
+                    selesai: (p.selesai || 0) + (y.selesai || 0)
+                };
+            });
+
+            renderPivotTable('tableOverall', overallObj, 'overall');
+            renderPivotTable('tablePre2026', appData.pre2026, 'pre');
+            renderPivotTable('table2026', appData.year2026, 'y26');
+
+            const all = sumPeriodForAreas(overallObj, areas);
+            const y26 = sumPeriodForAreas(appData.year2026, areas);
+            const dailyRate = areas.reduce((s, a) => s + getDailyTargetForArea(a), 0);
+
+            const badgeEl = document.getElementById('datasetSourceBadge');
+            if (badgeEl) {
+                badgeEl.textContent = appData.isCustom
+                    ? `Google Sheets Live (${fmt(appData.totalRows)} FA)`
+                    : `Menunggu Sync GSheet (0 FA)`;
+            }
+
+            const expBadgeEl = document.getElementById('explorerRowBadge');
+            if (expBadgeEl) {
+                expBadgeEl.textContent = `${fmt(appData.rawRows.length)}`;
+            }
+
+            const kpiEl = document.getElementById('kpiCards');
+            if (kpiEl) {
+                const cancelPct = all.total > 0 ? ((all.canceled / all.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+                kpiEl.innerHTML = `
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="text-xs text-sky-200 font-medium">Total FA Diterima (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-white font-mono tabular-nums mt-1">${fmt(all.total)}</p>
+                        <p class="text-[11px] text-sky-100 mt-1">${getSelectedPmLabel()} • ${getActiveAreaLabel()}</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="text-xs text-sky-200 font-medium">Selesai Dikerjakan (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-sky-200 font-mono tabular-nums mt-1">${fmt(all.selesai)}</p>
+                        <p class="text-[11px] text-sky-100 mt-1">Tahun 2026: ${fmt(y26.selesai)} FA</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="text-xs text-sky-200 font-medium">Pending Status (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-white font-mono tabular-nums mt-1">${fmt(all.pending)}</p>
+                        <p class="text-[11px] text-sky-200 mt-1">Tahun 2026: ${fmt(y26.pending)} FA</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="text-xs text-sky-200 font-medium">Canceled (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-rose-300 font-mono tabular-nums mt-1">${fmt(all.canceled)} <span class="text-xs font-mono font-semibold text-rose-200">(${cancelPct}%)</span></p>
+                        <p class="text-[11px] text-sky-100 mt-1">Tahun 2026: ${fmt(y26.canceled)} FA • Target: ${fmt(dailyRate)}/hr</p>
+                    </div>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // 6. DAILY MATRIX (1 - 31) & SAME-DAY COMPLETION INSPECTION MODAL
+        // =========================================================================
+        function setMatrixMetric(metric) {
+            state.matrixMetric = metric;
+            const ids = ['btnMetricDiterima', 'btnMetricDikerjakan', 'btnMetricBoth'];
+            const keys = ['diterima', 'dikerjakan', 'both'];
+            ids.forEach((id, i) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.className = keys[i] === metric
+                    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-white border border-sky-300'
+                    : 'px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800';
+            });
+            renderDailyMatrixSection();
+        }
+
+        function setMatrixMonth(monthNum) {
+            state.matrixMonth = monthNum;
+            const sel = document.getElementById('matrixMonthSelect');
+            if (sel) sel.value = String(monthNum);
+            renderDailyMatrixSection();
+        }
+
+        function buildSingleMatrixHtml(titleBanner, matrixData, tone = 'light', options = {}) {
+            const { monthNum = state.matrixMonth, interactiveSameDay = false, sameDayMatrix = null } = options;
+            const visibleAreas = getActiveAreas();
+            const colTotals = new Array(31).fill(0);
+            const sameDayColTotals = new Array(31).fill(0);
+            let maxCellVal = 0;
+
+            visibleAreas.forEach(area => {
+                const arr = matrixData[area] || new Array(31).fill(0);
+                arr.forEach((v, idx) => {
+                    if (v > maxCellVal) maxCellVal = v;
+                    colTotals[idx] += v;
+                    if (interactiveSameDay && sameDayMatrix && sameDayMatrix[area]) {
+                        sameDayColTotals[idx] += (sameDayMatrix[area][idx] || 0);
+                    }
+                });
+            });
+
+            let headerCols = '';
+            for (let d = 1; d <= 31; d++) {
+                headerCols += `<th class="px-1.5 py-2 text-center font-semibold text-sky-200 border-l border-blue-800 min-w-[34px]">${d}</th>`;
+            }
+
+            let bodyHtml = '';
+            let grandTotalAll = 0;
+            let grandSameDayAll = 0;
+
+            visibleAreas.forEach(area => {
+                const arr = matrixData[area] || new Array(31).fill(0);
+                let rowSum = 0;
+                let rowSameDay = 0;
+                let cellsHtml = '';
+
+                arr.forEach((val, dayIdx) => {
+                    const dayNum = dayIdx + 1;
+                    rowSum += val;
+                    let cellBg = 'bg-blue-950';
+                    let textCol = 'text-blue-400/60';
+
+                    if (val > 0) {
+                        const ratio = maxCellVal > 0 ? val / maxCellVal : 0;
+                        if (ratio >= 0.72) {
+                            cellBg = 'bg-blue-500';
+                            textCol = 'text-white font-bold';
+                        } else if (ratio >= 0.38) {
+                            cellBg = 'bg-blue-700';
+                            textCol = 'text-white font-semibold';
+                        } else {
+                            cellBg = 'bg-blue-800';
+                            textCol = 'text-sky-100 font-medium';
+                        }
+                    }
+
+                    if (interactiveSameDay && val > 0) {
+                        const sdVal = (sameDayMatrix && sameDayMatrix[area]) ? (sameDayMatrix[area][dayIdx] || 0) : 0;
+                        rowSameDay += sdVal;
+                        const safeArea = area.replace(/'/g, "\\'");
+                        cellsHtml += `<td class="px-1 py-1.5 text-center border-l border-blue-800 ${cellBg}">
+                            <button type="button" onclick="inspectSameDayWork('${safeArea}', ${monthNum}, ${dayNum}, ${val}, ${sdVal})" title="Klik untuk cek FA diterima hari yang sama (${sdVal} FA)" class="w-full px-1 py-0.5 rounded hover:bg-blue-400 hover:text-blue-950 transition cursor-pointer ${textCol}">${val}</button>
+                        </td>`;
+                    } else {
+                        cellsHtml += `<td class="px-1 py-2 text-center border-l border-blue-800 ${cellBg} ${textCol}">${val === 0 ? '-' : val}</td>`;
+                    }
+                });
+
+                grandTotalAll += rowSum;
+                grandSameDayAll += rowSameDay;
+
+                const areaSummaryCell = interactiveSameDay
+                    ? `<div class="font-bold text-white">${fmt(rowSum)}</div><div class="text-[10px] text-sky-200 font-normal">Hari sama: ${fmt(rowSameDay)}</div>`
+                    : `${fmt(rowSum)}`;
+
+                bodyHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover transition-colors bg-blue-950">
+                    <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-xs text-white whitespace-nowrap border-r border-blue-700">${area}</td>
+                    ${cellsHtml}
+                    <td class="sticky-col-right px-3 py-2 text-right font-bold text-white border-l border-blue-700">${areaSummaryCell}</td>
+                </tr>`;
+            });
+
+            let footerCols = '';
+            colTotals.forEach((sum, idx) => {
+                if (interactiveSameDay && sum > 0) {
+                    const sdSum = sameDayColTotals[idx] || 0;
+                    const dayNum = idx + 1;
+                    const targetScope = visibleAreas.length === 1 ? visibleAreas[0].replace(/'/g, "\\'") : 'ALL';
+                    const scopeLbl = getActiveAreaLabel();
+                    footerCols += `<td class="px-1 py-2 text-center font-bold text-white border-l border-blue-700">
+                        <button type="button" onclick="inspectSameDayWork('${targetScope}', ${monthNum}, ${dayNum}, ${sum}, ${sdSum})" title="Rekap ${scopeLbl} tanggal ${dayNum} (${sdSum} FA diterima hari sama)" class="w-full px-1 py-0.5 rounded hover:bg-blue-600 transition cursor-pointer">${sum}</button>
+                    </td>`;
+                } else {
+                    footerCols += `<td class="px-1 py-2.5 text-center font-bold text-white border-l border-blue-700">${sum}</td>`;
+                }
+            });
+
+            const badgeCls = tone === 'soft'
+                ? 'bg-blue-700 text-white border-sky-300'
+                : 'bg-blue-900 text-sky-100 border-blue-400';
+
+            const grandFooterCell = interactiveSameDay
+                ? `<div class="font-bold text-white">${fmt(grandTotalAll)}</div><div class="text-[10px] text-sky-200 font-normal">Hari sama: ${fmt(grandSameDayAll)}</div>`
+                : `${fmt(grandTotalAll)}`;
+
+            return `
+                <div class="bg-blue-950">
+                    <div class="px-4 sm:px-6 py-2.5 bg-blue-900 border-b border-blue-700 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold tracking-wide text-white">${titleBanner}</span>
+                        <span class="px-2 py-0.5 text-[11px] font-mono rounded-md border ${badgeCls}">Total: ${fmt(grandTotalAll)} FA</span>
+                    </div>
+                    <div class="overflow-x-auto relative bg-blue-950">
+                        <table class="w-full text-[11px] font-mono border-collapse tabular-nums">
+                            <thead>
+                                <tr class="bg-blue-900 text-[11px] border-b border-blue-700">
+                                    <th class="sticky-col-left px-3.5 py-2 text-left font-sans font-semibold text-white border-r border-blue-700 min-w-[175px]">Bisnis Area</th>
+                                    ${headerCols}
+                                    <th class="sticky-col-right px-3 py-2 text-right font-sans font-semibold text-white border-l border-blue-700 min-w-[96px]">Grand Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>${bodyHtml}</tbody>
+                            <tfoot>
+                                <tr class="bg-blue-900 border-t border-blue-600">
+                                    <td class="sticky-col-left px-3.5 py-2.5 font-sans font-bold text-xs text-white border-r border-blue-700">Grand Total</td>
+                                    ${footerCols}
+                                    <td class="sticky-col-right px-3 py-2.5 text-right font-bold text-white border-l border-blue-700">${grandFooterCell}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDailyMatrixSection() {
+            const m = state.matrixMonth;
+            const monthName = (MONTH_NAMES_ID[m] || '').toUpperCase();
+            const container = document.getElementById('dailyMatrixContainer');
+            const titleEl = document.getElementById('matrixMainTitle');
+            if (!container) return;
+
+            const matRec = appData.diterimaByMonth[m] || createEmptyMatrix31();
+            const matDone = appData.dikerjakanByMonth[m] || createEmptyMatrix31();
+            const matSd = (appData.sameDayByMonth && appData.sameDayByMonth[m]) || createEmptyMatrix31();
+
+            if (state.matrixMetric === 'diterima') {
+                if (titleEl) titleEl.textContent = `FA DITERIMA PADA BULAN ${monthName} 2026`;
+                container.innerHTML = buildSingleMatrixHtml(`FA DITERIMA • ${monthName} 2026 (Day Receive Date)`, matRec, 'light', { monthNum: m });
+            } else if (state.matrixMetric === 'dikerjakan') {
+                if (titleEl) titleEl.textContent = `FA DIKERJAKAN PADA BULAN ${monthName} 2026`;
+                container.innerHTML = buildSingleMatrixHtml(`FA SELESAI DIKERJAKAN • ${monthName} 2026 (Tgl Work Date)`, matDone, 'soft', { monthNum: m, interactiveSameDay: true, sameDayMatrix: matSd });
+            } else {
+                if (titleEl) titleEl.textContent = `FA DITERIMA & DIKERJAKAN PADA BULAN ${monthName} 2026`;
+                container.innerHTML =
+                    buildSingleMatrixHtml(`1. FA DITERIMA • ${monthName} 2026`, matRec, 'light', { monthNum: m }) +
+                    buildSingleMatrixHtml(`2. FA SELESAI DIKERJAKAN • ${monthName} 2026`, matDone, 'soft', { monthNum: m, interactiveSameDay: true, sameDayMatrix: matSd });
+            }
+        }
+
+        // =========================================================================
+        // 7. TREND MODULES (BULANAN, MINGGUAN, PURE LINE #chartDaily, MODUL D)
+        // =========================================================================
+        function setDailyTrendMonth(m) {
+            state.dailyTrendMonth = m;
+            renderDailyProgressModule();
+        }
+
+        function setDailyTargetMonth(m) {
+            state.dailyTargetMonth = m;
+            const sel = document.getElementById('dailyTargetMonthSelect');
+            if (sel) sel.value = String(m);
+            renderDailyTargetComparisonModule();
+        }
+
+        function setDailyTargetArea(areaId) {
+            state.dailyTargetArea = areaId;
+            renderSlicers();
+            renderDailyTargetComparisonModule();
+        }
+
+        function handleDropdownAreaChange(areaVal) {
+            toggleAreaSelection(areaVal || 'ALL');
+        }
+
+        function handleDropdownTargetAreaChange(areaVal) {
+            setDailyTargetArea(areaVal || 'ALL');
+        }
+
+        function createSoftBlueLineConfig(labels, values) {
+            const canvas = document.getElementById('chartDaily');
+            let strongBlueFill = 'rgba(37, 99, 235, 0.52)';
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                const grad = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 240);
+                grad.addColorStop(0, 'rgba(59, 130, 246, 0.62)');
+                grad.addColorStop(0.55, 'rgba(37, 99, 235, 0.38)');
+                grad.addColorStop(1, 'rgba(29, 78, 216, 0.14)');
+                strongBlueFill = grad;
+            }
+
+            return {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Selesai Dikerjakan',
+                        data: values,
+                        borderColor: '#93C5FD',
+                        backgroundColor: strongBlueFill,
+                        borderWidth: 2.5,
+                        tension: 0.32,
+                        fill: true,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: '#3B82F6',
+                        pointBorderColor: '#FFFFFF',
+                        pointBorderWidth: 1.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: { display: false },
+                        tooltip: {
+                            backgroundColor: '#172554',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#DBEAFE',
+                            borderColor: '#60A5FA',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(96, 165, 250, 0.25)' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(96, 165, 250, 0.25)' }
+                        }
+                    }
+                }
+            };
+        }
+
+        function renderMonthlyProgressModule() {
+            const areas = getActiveAreas();
+            const labels = MONTH_NAMES_ID.slice(1).map((nm, i) => `${i + 1} (${nm.slice(0, 3)})`);
+            const vals = new Array(12).fill(0);
+
+            for (let m = 1; m <= 12; m++) {
+                const mat = appData.dikerjakanByMonth[m] || {};
+                areas.forEach(a => {
+                    vals[m - 1] += (mat[a] || []).reduce((s, v) => s + v, 0);
+                });
+            }
+            const total = vals.reduce((s, v) => s + v, 0);
+            const totEl = document.getElementById('monthlyTotalLabel');
+            if (totEl) totEl.textContent = `Grand Total: ${fmt(total)}`;
+
+            const tbl = document.getElementById('tableProgressMonthly');
+            if (tbl) {
+                tbl.innerHTML = `
+                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                        <tr><th class="px-3 py-2 text-left">Bulan</th><th class="px-3 py-2 text-right">Selesai</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                        ${labels.map((lbl, i) => `<tr class="hover:bg-cardHover">
+                            <td class="px-3 py-1.5 text-white">${lbl}</td>
+                            <td class="px-3 py-1.5 text-right font-mono text-sky-200 font-semibold">${fmt(vals[i])}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                        <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(total)}</td></tr>
+                    </tfoot>
+                `;
+            }
+
+            upsertChart('monthly', 'chartMonthly', {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Selesai Dikerjakan',
+                        data: vals,
+                        borderColor: '#93C5FD',
+                        backgroundColor: 'rgba(59, 130, 246, 0.45)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 3.5,
+                        pointBackgroundColor: '#3B82F6',
+                        pointBorderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, datalabels: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } },
+                        y: { beginAtZero: true, ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } }
+                    }
+                }
+            });
+        }
+
+        function renderWeeklyProgressModule() {
+            const areas = getActiveAreas();
+            const labels = appData.weeklyLabels || [];
+            const vals = labels.map((_, idx) =>
+                areas.reduce((s, a) => s + ((appData.weeklyByArea[a] && appData.weeklyByArea[a][idx]) || 0), 0)
+            );
+            const total = vals.reduce((s, v) => s + v, 0);
+            const totEl = document.getElementById('weeklyTotalLabel');
+            if (totEl) totEl.textContent = `Grand Total: ${fmt(total)}`;
+
+            const tbl = document.getElementById('tableProgressWeekly');
+            if (tbl) {
+                tbl.innerHTML = `
+                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                        <tr><th class="px-3 py-2 text-left">Interval Mingguan</th><th class="px-3 py-2 text-right">Selesai</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                        ${labels.map((lbl, i) => `<tr class="hover:bg-cardHover">
+                            <td class="px-3 py-1.5 text-white">${lbl}</td>
+                            <td class="px-3 py-1.5 text-right font-mono text-sky-200 font-semibold">${fmt(vals[i])}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                        <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(total)}</td></tr>
+                    </tfoot>
+                `;
+            }
+
+            upsertChart('weekly', 'chartWeekly', {
+                type: 'line',
+                data: {
+                    labels: labels.map(l => l.replace(/\s+2026/g, '')),
+                    datasets: [{
+                        label: 'Selesai Dikerjakan',
+                        data: vals,
+                        borderColor: '#93C5FD',
+                        backgroundColor: 'rgba(59, 130, 246, 0.45)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 3.5,
+                        pointBackgroundColor: '#3B82F6',
+                        pointBorderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, datalabels: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } },
+                        y: { beginAtZero: true, ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } }
+                    }
+                }
+            });
+        }
+
+        function renderDailyProgressModule() {
+            const m = state.dailyTrendMonth;
+            const areas = getActiveAreas();
+            const dayVals = new Array(31).fill(0);
+            areas.forEach(a => {
+                const arr = (appData.dikerjakanByMonth[m] && appData.dikerjakanByMonth[m][a]) || [];
+                arr.forEach((v, idx) => { dayVals[idx] += v; });
+            });
+            const grandTotal = dayVals.reduce((a, b) => a + b, 0);
+
+            const subEl = document.getElementById('dailyChartSubtitle');
+            if (subEl) subEl.textContent = `Grafik Tgl Work Date (${MONTH_NAMES_ID[m]} 2026)`;
+            const totEl = document.getElementById('dailyTotalLabel');
+            if (totEl) totEl.textContent = `Grand Total: ${fmt(grandTotal)}`;
+
+            const tbl = document.getElementById('tableProgressDaily');
+            if (tbl) {
+                tbl.innerHTML = `
+                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                        <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-right">Selesai</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                        ${dayVals.map((v, idx) => `<tr class="hover:bg-cardHover">
+                            <td class="px-3 py-1 text-sky-100 font-mono">${idx + 1}</td>
+                            <td class="px-3 py-1 text-right font-mono ${v > 0 ? 'text-white font-semibold' : 'text-blue-400/60'}">${fmt(v)}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                        <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(grandTotal)}</td></tr>
+                    </tfoot>
+                `;
+            }
+
+            const dayLabels = Array.from({ length: 31 }, (_, i) => String(i + 1));
+            upsertChart('daily', 'chartDaily', createSoftBlueLineConfig(dayLabels, dayVals));
+        }
+
+        function renderDailyTargetComparisonModule() {
+            const m = state.dailyTargetMonth;
+            const allowedAreas = getAreasForPm(state.selectedPm);
+            const targetAreas = state.dailyTargetArea === 'ALL'
+                ? getActiveAreas()
+                : (allowedAreas.includes(state.dailyTargetArea) ? [state.dailyTargetArea] : getActiveAreas());
+
+            const targetRate = targetAreas.reduce((s, a) => s + getDailyTargetForArea(a), 0);
+            const dayVals = new Array(31).fill(0);
+            targetAreas.forEach(a => {
+                const arr = (appData.dikerjakanByMonth[m] && appData.dikerjakanByMonth[m][a]) || [];
+                arr.forEach((v, idx) => { dayVals[idx] += v; });
+            });
+
+            const totalActual = dayVals.reduce((a, b) => a + b, 0);
+            const activeDays = dayVals.filter(v => v > 0).length;
+            const metCount = dayVals.filter(v => v >= targetRate && targetRate > 0).length;
+            const avgActual = activeDays > 0 ? (totalActual / activeDays) : 0;
+
+            const rateBadge = document.getElementById('dailyTargetRateBadge');
+            if (rateBadge) rateBadge.textContent = `Target: ${fmt(targetRate)} FA/hari`;
+
+            const areaBadge = document.getElementById('dailyTargetAreaBadge');
+            if (areaBadge) {
+                areaBadge.textContent = state.dailyTargetArea === 'ALL'
+                    ? `${getSelectedPmLabel()} • ${getActiveAreaLabel()}`
+                    : `${state.dailyTargetArea} (${AREA_TO_PM[state.dailyTargetArea]})`;
+            }
+
+            const chartSub = document.getElementById('dailyTargetChartSubtitle');
+            if (chartSub) chartSub.textContent = `Perbandingan Realisasi Selesai Dikerjakan vs Target ${fmt(targetRate)} FA/hari (${MONTH_NAMES_ID[m]} 2026)`;
+
+            const kpiStrip = document.getElementById('dailyTargetKpiStrip');
+            if (kpiStrip) {
+                kpiStrip.innerHTML = `
+                    <div class="module-subpanel-grad rounded-xl p-3">
+                        <div class="text-[11px] text-sky-200 font-medium">Target Harian Aktif</div>
+                        <div class="text-lg font-bold font-mono text-white mt-0.5">${fmt(targetRate)} <span class="text-xs font-sans font-normal text-sky-200">FA/hr</span></div>
+                    </div>
+                    <div class="module-subpanel-grad rounded-xl p-3">
+                        <div class="text-[11px] text-sky-200 font-medium">Rata-Rata Realisasi</div>
+                        <div class="text-lg font-bold font-mono text-white mt-0.5">${avgActual.toFixed(1).replace('.', ',')} <span class="text-xs font-sans font-normal text-sky-200">FA/hr</span></div>
+                    </div>
+                    <div class="module-subpanel-grad rounded-xl p-3">
+                        <div class="text-[11px] text-sky-200 font-medium">Hari Mencapai Target</div>
+                        <div class="text-lg font-bold font-mono text-white mt-0.5">${metCount} <span class="text-xs font-sans font-normal text-sky-200">/ ${activeDays} hari</span></div>
+                    </div>
+                    <div class="module-subpanel-grad rounded-xl p-3">
+                        <div class="text-[11px] text-sky-200 font-medium">Total Realisasi (${MONTH_NAMES_ID[m]})</div>
+                        <div class="text-lg font-bold font-mono text-white mt-0.5">${fmt(totalActual)} <span class="text-xs font-sans font-normal text-sky-200">FA</span></div>
+                    </div>
+                `;
+            }
+
+            const tbl = document.getElementById('tableDailyVsTarget');
+            if (tbl) {
+                tbl.innerHTML = `
+                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[10px] uppercase text-sky-200">
+                        <tr>
+                            <th class="px-2.5 py-2 text-left">Tgl</th>
+                            <th class="px-2.5 py-2 text-right">Hasil</th>
+                            <th class="px-2.5 py-2 text-right">Target</th>
+                            <th class="px-2.5 py-2 text-right">Selisih</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                        ${dayVals.map((v, idx) => {
+                            const diff = v - targetRate;
+                            const met = v >= targetRate && targetRate > 0;
+                            return `<tr class="hover:bg-cardHover">
+                                <td class="px-2.5 py-1 font-mono text-sky-100">${idx + 1}</td>
+                                <td class="px-2.5 py-1 text-right font-mono font-semibold text-white">${fmt(v)}</td>
+                                <td class="px-2.5 py-1 text-right font-mono text-sky-200">${fmt(targetRate)}</td>
+                                <td class="px-2.5 py-1 text-right font-mono ${met ? 'text-sky-200 font-semibold' : 'text-rose-300'}">${diff >= 0 ? '+' : ''}${fmt(diff)}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                        <tr>
+                            <td class="px-2.5 py-2">Total</td>
+                            <td class="px-2.5 py-2 text-right font-mono text-white">${fmt(totalActual)}</td>
+                            <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(targetRate * 31)}</td>
+                            <td class="px-2.5 py-2 text-right font-mono text-white">${fmt(totalActual - targetRate * 31)}</td>
+                        </tr>
+                    </tfoot>
+                `;
+            }
+
+            const dayLabels = Array.from({ length: 31 }, (_, i) => String(i + 1));
+            const barColors = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#3B82F6' : '#1D4ED8');
+            const barBorders = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#BAE6FD' : '#60A5FA');
+            const targetLineSeries = new Array(31).fill(targetRate);
+
+            upsertChart('dailyTarget', 'chartDailyTarget', {
+                type: 'bar',
+                data: {
+                    labels: dayLabels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Target Harian',
+                            data: targetLineSeries,
+                            borderColor: '#BAE6FD',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false,
+                            order: 0
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Realisasi Selesai Dikerjakan',
+                            data: dayVals,
+                            backgroundColor: barColors,
+                            borderColor: barBorders,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            order: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: { display: false },
+                        tooltip: {
+                            backgroundColor: '#172554',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#DBEAFE',
+                            borderColor: '#60A5FA',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(96, 165, 250, 0.2)' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(96, 165, 250, 0.2)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderAllProgressModules() {
+            renderMonthlyProgressModule();
+            renderWeeklyProgressModule();
+            renderDailyProgressModule();
+            renderDailyTargetComparisonModule();
+        }
+
+        // =========================================================================
+        // 8. SHEET 2: ANALISA PENDING STATUS 2 (NO KPI CARDS, NO NOTE)
+        // =========================================================================
+        let latestPendingPivotRows = [];
+
+        function renderPendingStatus2Sheet() {
+            const activeAreas = getActiveAreas();
+            const kw = (document.getElementById('ppSearchInput')?.value || '').trim().toLowerCase();
+
+            const pendingRows = (appData.rawRows || []).filter(r => {
+                if (r.status !== 'Pending') return false;
+                if (!activeAreas.includes(r.area)) return false;
+                const label = (r.pendingStatus2 || '').trim();
+                if (!label || label === '-') return false;
+                if (kw && !label.toLowerCase().includes(kw)) return false;
+                return true;
+            });
+
+            const map = new Map();
+            pendingRows.forEach(r => {
+                const label = (r.pendingStatus2 || '').trim();
+                if (!map.has(label)) {
+                    const areaCounts = {};
+                    CANONICAL_AREAS.forEach(a => { areaCounts[a] = 0; });
+                    map.set(label, { label, areaCounts, total: 0 });
+                }
+                const entry = map.get(label);
+                if (entry.areaCounts[r.area] !== undefined) entry.areaCounts[r.area]++;
+                entry.total++;
+            });
+
+            latestPendingPivotRows = Array.from(map.values()).sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
+
+            const badge = document.getElementById('ppPendingTotalBadge');
+            if (badge) badge.textContent = `Total: ${fmt(pendingRows.length)} FA`;
+
+            const table = document.getElementById('tablePivotPendingStatus2');
+            if (!table) return;
+
+            const colTotals = {};
+            activeAreas.forEach(a => { colTotals[a] = 0; });
+            let grandTotal = 0;
+
+            latestPendingPivotRows.forEach(item => {
+                activeAreas.forEach(a => { colTotals[a] += (item.areaCounts[a] || 0); });
+                grandTotal += item.total;
+            });
+
+            const areaThs = activeAreas.map(a => `<th class="px-3 py-2.5 text-right font-semibold whitespace-nowrap">${a}</th>`).join('');
+
+            let bodyHtml = '';
+            if (latestPendingPivotRows.length === 0) {
+                bodyHtml = `<tr><td colspan="${activeAreas.length + 3}" class="px-6 py-8 text-center text-sky-200 bg-blue-950">Tidak ada data Pending Status 2 pada filter aktif.</td></tr>`;
+            } else {
+                bodyHtml = latestPendingPivotRows.map((item, idx) => {
+                    const pct = grandTotal > 0 ? ((item.total / grandTotal) * 100).toFixed(1).replace('.', ',') : '0,0';
+                    const safeLabel = item.label.replace(/'/g, "\\'");
+                    const areaTds = activeAreas.map(a => {
+                        const v = item.areaCounts[a] || 0;
+                        return `<td class="px-3 py-2 text-right font-mono ${v > 0 ? 'text-white' : 'text-blue-400/50'}">${v === 0 ? '-' : fmt(v)}</td>`;
+                    }).join('');
+
+                    return `<tr class="border-b border-blue-800/80 hover:bg-cardHover transition-colors bg-blue-950">
+                        <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-white border-r border-blue-700 min-w-[240px]">
+                            <button type="button" onclick="drillDownPendingStatus2('${safeLabel}')" title="Lihat detail baris Pending Status 2 ini" class="text-left hover:text-sky-200 transition flex items-center gap-2">
+                                <span class="text-[10px] font-mono text-sky-300 w-5 shrink-0">${idx + 1}.</span>
+                                <span>${item.label}</span>
+                            </button>
+                        </td>
+                        ${areaTds}
+                        <td class="px-3 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(item.total)}</td>
+                        <td class="px-3 py-2 text-right font-mono text-sky-200">${pct}%</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const footerTds = activeAreas.map(a => `<td class="px-3 py-2.5 text-right font-mono text-white">${fmt(colTotals[a])}</td>`).join('');
+
+            table.innerHTML = `
+                <thead class="sticky top-0 z-10 bg-blue-900 border-b border-blue-700">
+                    <tr class="text-[11px] uppercase tracking-wider text-sky-200">
+                        <th class="sticky-col-left px-3.5 py-2.5 text-left font-semibold text-white border-r border-blue-700 min-w-[240px]">Pending Status 2</th>
+                        ${areaThs}
+                        <th class="px-3 py-2.5 text-right font-semibold text-white whitespace-nowrap">Grand Total</th>
+                        <th class="px-3 py-2.5 text-right font-semibold text-sky-200 whitespace-nowrap">Share</th>
+                    </tr>
+                </thead>
+                <tbody>${bodyHtml}</tbody>
+                <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                    <tr>
+                        <td class="sticky-col-left px-3.5 py-2.5 border-r border-blue-700">Grand Total</td>
+                        ${footerTds}
+                        <td class="px-3 py-2.5 text-right font-mono text-white">${fmt(grandTotal)}</td>
+                        <td class="px-3 py-2.5 text-right font-mono text-sky-200">100%</td>
+                    </tr>
+                </tfoot>
+            `;
+        }
+
+        function drillDownPendingStatus2(labelVal) {
+            switchSheet('explorer');
+            resetExplorerFilters();
+            const faSel = document.getElementById('expFaStatusFilter');
+            if (faSel) faSel.value = 'Pending';
+            const pSel = document.getElementById('expStatusFilter');
+            if (pSel) pSel.value = labelVal;
+            applyExplorerFilters();
+        }
+
+        function exportPendingStatus2CSV() {
+            if (!latestPendingPivotRows || latestPendingPivotRows.length === 0) {
+                showToast('Tidak ada data Pending Status 2 untuk diekspor.', 'error');
+                return;
+            }
+            const areas = getActiveAreas();
+            const headers = ['Pending Status 2', ...areas, 'Grand Total'];
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const lines = [
+                headers.join(';'),
+                ...latestPendingPivotRows.map(item => [
+                    item.label,
+                    ...areas.map(a => item.areaCounts[a] || 0),
+                    item.total
+                ].map(esc).join(';'))
+            ];
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "analisa_pending_status_2_per_area.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Berhasil mengunduh Analisa Pending Status 2 CSV.');
+        }
+
+        // =========================================================================
+        // 9. SHEET 3: TAMPILAN DATA DETAIL (WITHOUT NOTE COLUMN OR FILTER)
+        // =========================================================================
+        function syncExplorerAreaDropdown(pmVal) {
+            const areaSel = document.getElementById('expAreaFilter');
+            if (!areaSel) return;
+            const prev = areaSel.value || 'ALL';
+            const areas = getAreasForPm(pmVal);
+            areaSel.innerHTML = `<option value="ALL">AREA BUSINESS (${areas.length})</option>` +
+                areas.map(a => `<option value="${a.replace(/"/g, '&quot;')}">${a}</option>`).join('');
+            areaSel.value = Array.from(areaSel.options).some(o => o.value === prev) ? prev : 'ALL';
+        }
+
+        function onExplorerPmChange(newPm) {
+            explorerState.pm = newPm;
+            explorerState.area = 'ALL';
+            syncExplorerAreaDropdown(newPm);
+            applyExplorerFilters();
+        }
+
+        function populateExplorerDropdowns() {
+            syncExplorerAreaDropdown(explorerState.pm);
+
+            const faSel = document.getElementById('expFaStatusFilter');
+            if (faSel) {
+                const prevFa = faSel.value || 'ALL';
+                const uniqueFa = Array.from(new Set(
+                    (appData.rawRows || []).map(r => (r.status || '').trim()).filter(s => s && s !== '-')
+                )).sort();
+                faSel.innerHTML = `<option value="ALL">FA STATUS 2 (${uniqueFa.length})</option>` +
+                    uniqueFa.map(s => `<option value="${s.replace(/"/g, '&quot;')}">${s}</option>`).join('');
+                faSel.value = Array.from(faSel.options).some(o => o.value === prevFa) ? prevFa : 'ALL';
+            }
+
+            const pSel = document.getElementById('expStatusFilter');
+            if (pSel) {
+                const prevP = pSel.value || 'ALL';
+                const uniqueP = Array.from(new Set(
+                    (appData.rawRows || []).map(r => (r.pendingStatus2 || '').trim()).filter(v => v && v !== '-')
+                )).sort();
+                pSel.innerHTML = `<option value="ALL">PENDING STATUS 2 (${uniqueP.length})</option>` +
+                    uniqueP.map(p => `<option value="${p.replace(/"/g, '&quot;')}">${p}</option>`).join('');
+                pSel.value = Array.from(pSel.options).some(o => o.value === prevP) ? prevP : 'ALL';
+            }
+        }
+
+        function applyExplorerFilters() {
+            const kw = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
+            const pmVal = document.getElementById('expPmFilter')?.value || 'ALL';
+            const areaVal = document.getElementById('expAreaFilter')?.value || 'ALL';
+            const faStatusVal = document.getElementById('expFaStatusFilter')?.value || 'ALL';
+            const pendVal = document.getElementById('expStatusFilter')?.value || 'ALL';
+
+            explorerState.search = kw;
+            explorerState.pm = pmVal;
+            explorerState.area = areaVal;
+            explorerState.faStatus = faStatusVal;
+            explorerState.status = pendVal;
+
+            explorerState.filteredRows = (appData.rawRows || []).filter(r => {
+                if (pmVal !== 'ALL' && r.pm !== pmVal) return false;
+                if (areaVal !== 'ALL' && r.area !== areaVal) return false;
+                if (faStatusVal !== 'ALL' && r.status !== faStatusVal) return false;
+                if (pendVal !== 'ALL' && r.pendingStatus2 !== pendVal) return false;
+                if (kw) {
+                    const hay = [r.faId, r.nomen, r.entity, r.address, r.pm, r.area, r.subkon, r.status, r.pendingStatus2].join(' ').toLowerCase();
+                    if (!hay.includes(kw)) return false;
+                }
+                return true;
+            });
+
+            explorerState.page = 1;
+            renderExplorerTable();
+        }
+
+        function resetExplorerFilters() {
+            const sEl = document.getElementById('expSearchInput');
+            const pmEl = document.getElementById('expPmFilter');
+            const faEl = document.getElementById('expFaStatusFilter');
+            const pEl = document.getElementById('expStatusFilter');
+            if (sEl) sEl.value = '';
+            if (pmEl) pmEl.value = state.selectedPm;
+            syncExplorerAreaDropdown(state.selectedPm);
+            const aEl = document.getElementById('expAreaFilter');
+            if (aEl) aEl.value = 'ALL';
+            if (faEl) faEl.value = 'ALL';
+            if (pEl) pEl.value = 'ALL';
+            applyExplorerFilters();
+        }
+
+        function changeExplorerPageSize(sz) {
+            explorerState.pageSize = sz;
+            explorerState.page = 1;
+            renderExplorerTable();
+        }
+
+        function goExplorerPage(pg) {
+            const totalPages = Math.max(1, Math.ceil(explorerState.filteredRows.length / explorerState.pageSize));
+            explorerState.page = Math.min(Math.max(1, pg), totalPages);
+            renderExplorerTable();
+        }
+
+        function renderExplorerTable() {
+            const rows = explorerState.filteredRows;
+            const total = rows.length;
+            const totalPages = Math.max(1, Math.ceil(total / explorerState.pageSize));
+            const startIdx = (explorerState.page - 1) * explorerState.pageSize;
+            const pageRows = rows.slice(startIdx, startIdx + explorerState.pageSize);
+
+            const tbody = document.getElementById('explorerTableBody');
+            if (!tbody) return;
+
+            if (pageRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="14" class="px-6 py-10 text-center text-sky-200 bg-blue-950">Tidak ada data yang cocok dengan filter aktif.</td></tr>`;
+            } else {
+                tbody.innerHTML = pageRows.map(r => {
+                    let badgeCls = 'bg-blue-800 text-white border-sky-300';
+                    if (r.status === 'Selesai Dikerjakan') badgeCls = 'bg-blue-600 text-white border-sky-200';
+                    else if (r.status === 'Canceled') badgeCls = 'bg-rose-900 text-rose-100 border-rose-400';
+
+                    const hasPending = r.pendingStatus2 && r.pendingStatus2 !== '-';
+
+                    return `<tr class="hover:bg-cardHover transition-colors bg-blue-950">
+                        <td class="px-3.5 py-2 font-mono font-semibold text-sky-200 whitespace-nowrap">${r.faId}</td>
+                        <td class="px-3.5 py-2 font-mono text-sky-100 whitespace-nowrap">${r.nomen || '-'}</td>
+                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${r.entity}</td>
+                        <td class="px-3.5 py-2 text-sky-100">${r.address}</td>
+                        <td class="px-3.5 py-2 text-center whitespace-nowrap">${buildGmapButton(r)}</td>
+                        <td class="px-3.5 py-2 text-sky-200 font-medium whitespace-nowrap">${r.pm || '-'}</td>
+                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${r.area}</td>
+                        <td class="px-3.5 py-2 text-sky-100 whitespace-nowrap">${r.subkon}</td>
+                        <td class="px-3.5 py-2 whitespace-nowrap"><span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${badgeCls}">${r.status}</span></td>
+                        <td class="px-3.5 py-2 font-mono text-sky-100 whitespace-nowrap">${r.periode}</td>
+                        <td class="px-3.5 py-2 font-mono text-sky-200 whitespace-nowrap">${r.recDt}</td>
+                        <td class="px-3.5 py-2 font-mono text-white whitespace-nowrap">${r.workDt}</td>
+                        <td class="px-3.5 py-2 text-sky-100 whitespace-nowrap">${r.mingguan}</td>
+                        <td class="px-3.5 py-2 ${hasPending ? 'text-white font-semibold' : 'text-blue-400/60'}">${r.pendingStatus2 || '-'}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const fromNum = total === 0 ? 0 : startIdx + 1;
+            const toNum = Math.min(startIdx + explorerState.pageSize, total);
+            const infoEl = document.getElementById('explorerPaginationInfo');
+            const pageInd = document.getElementById('expPageIndicator');
+            if (infoEl) infoEl.textContent = `Menampilkan ${fmt(fromNum)} - ${fmt(toNum)} dari ${fmt(total)} baris`;
+            if (pageInd) pageInd.textContent = `Hal ${fmt(explorerState.page)} / ${fmt(totalPages)}`;
+
+            const bFirst = document.getElementById('btnExpFirst');
+            const bPrev = document.getElementById('btnExpPrev');
+            const bNext = document.getElementById('btnExpNext');
+            const bLast = document.getElementById('btnExpLast');
+            if (bFirst) bFirst.disabled = explorerState.page <= 1;
+            if (bPrev) bPrev.disabled = explorerState.page <= 1;
+            if (bNext) bNext.disabled = explorerState.page >= totalPages;
+            if (bLast) bLast.disabled = explorerState.page >= totalPages;
+        }
+
+        function exportFilteredExplorerCSV() {
+            const rows = explorerState.filteredRows;
+            if (!rows || rows.length === 0) {
+                showToast('Tidak ada baris data untuk diekspor.', 'error');
+                return;
+            }
+            const headers = [
+                "FA ID", "NOMEN", "ENTITY NAME", "ADDRESS", "GMAP", "PM AREA",
+                "AREA BUSINESS", "SUBKON 2", "FA STATUS 2", "PERIODE",
+                "RECEIVED DT", "WORK DATE", "MINGGUAN", "PENDING STATUS 2"
+            ];
+            const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+            const lines = [
+                headers.join(';'),
+                ...rows.map(r => [
+                    r.faId, r.nomen, r.entity, r.address, buildGoogleMapsUrl(r) || '-', r.pm,
+                    r.area, r.subkon, r.status, r.periode,
+                    r.recDt, r.workDt, r.mingguan, r.pendingStatus2
+                ].map(esc).join(';'))
+            ];
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `tampilan_data_detail_${rows.length}_rows.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Berhasil mengunduh ${fmt(rows.length)} baris CSV.`);
+        }
+
+        // =========================================================================
+        // 10. CSV PARSER & GOOGLE SHEETS LIVE SYNC (EXCLUDING RCC / IRSYAD)
+        // =========================================================================
+        function detectCsvDelimiter(line) {
+            let commas = 0, semis = 0, inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') inQuotes = !inQuotes;
+                else if (!inQuotes) {
+                    if (ch === ',') commas++;
+                    else if (ch === ';') semis++;
+                }
+            }
+            return semis > commas ? ';' : ',';
+        }
+
+        function parseCsvRows(text, delimiter) {
+            const rows = [];
+            let curRow = [];
+            let curField = '';
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (i + 1 < text.length && text[i + 1] === '"') { curField += '"'; i++; }
+                        else inQuotes = false;
+                    } else curField += ch;
+                } else {
+                    if (ch === '"') inQuotes = true;
+                    else if (ch === delimiter) { curRow.push(curField); curField = ''; }
+                    else if (ch === '\r') {
+                        if (i + 1 < text.length && text[i + 1] === '\n') i++;
+                        curRow.push(curField); rows.push(curRow); curRow = []; curField = '';
+                    } else if (ch === '\n') {
+                        curRow.push(curField); rows.push(curRow); curRow = []; curField = '';
+                    } else curField += ch;
+                }
+            }
+            if (curField.length > 0 || curRow.length > 0) {
+                curRow.push(curField);
+                rows.push(curRow);
+            }
+            return rows;
+        }
+
+        function parseSheetFaDjpPcs(csvText, sourceLabel = 'CSV') {
+            const cleanText = String(csvText || '').replace(/^\uFEFF/, '');
+            const sampleLines = cleanText.split(/\r?\n/).slice(0, 8).filter(l => l.trim().length > 0);
+            if (sampleLines.length === 0) throw new Error("Data CSV kosong.");
+
+            let headerLine = sampleLines[0];
+            for (const line of sampleLines) {
+                const u = line.toUpperCase();
+                if (u.includes('AREA BUSINESS') && (u.includes('FA STATUS 2') || u.includes('STATUS'))) {
+                    headerLine = line;
+                    break;
+                }
+            }
+
+            const delimiter = detectCsvDelimiter(headerLine);
+            const allRows = parseCsvRows(cleanText, delimiter);
+
+            let headerRowIdx = -1;
+            for (let r = 0; r < Math.min(allRows.length, 15); r++) {
+                const cols = allRows[r].map(c => c.trim().toUpperCase());
+                if (cols.includes('AREA BUSINESS') || cols.some(c => c.includes('AREA BUSINESS'))) {
+                    headerRowIdx = r;
+                    break;
+                }
+            }
+            if (headerRowIdx === -1) throw new Error("Header kolom 'AREA BUSINESS' tidak ditemukan.");
+
+            const headers = allRows[headerRowIdx].map(h => h.trim().toUpperCase());
+            const findIdx = (names, pred = null) => {
+                for (const n of names) {
+                    const idx = headers.indexOf(n);
+                    if (idx >= 0) return idx;
+                }
+                return pred ? headers.findIndex(pred) : -1;
+            };
+
+            const monthMap = {
+                JAN: 1, JANUARI: 1, FEB: 2, FEBRUARI: 2, MAR: 3, MARET: 3, APR: 4, APRIL: 4,
+                MEI: 5, MAY: 5, JUN: 6, JUNI: 6, JUL: 7, JULI: 7, AGU: 8, AGUSTUS: 8, AUG: 8,
+                SEP: 9, SEPTEMBER: 9, OKT: 10, OKTOBER: 10, OCT: 10, NOV: 11, NOVEMBER: 11,
+                DES: 12, DESEMBER: 12, DEC: 12
+            };
+
+            const parseMonth = raw => {
+                if (!raw) return NaN;
+                const s = String(raw).trim().toUpperCase();
+                if (!s || s === '-') return NaN;
+                const n = parseInt(s, 10);
+                if (!isNaN(n) && n >= 1 && n <= 12 && /^\d+$/.test(s)) return n;
+                for (const [k, v] of Object.entries(monthMap)) {
+                    if (s === k || s.startsWith(k)) return v;
+                }
+                return NaN;
+            };
+
+            const parseYear = raw => {
+                if (!raw) return NaN;
+                const n = parseInt(String(raw).trim(), 10);
+                if (isNaN(n)) return NaN;
+                return n < 100 ? n + 2000 : n;
+            };
+
+            const parseDateParts = raw => {
+                if (!raw) return null;
+                const s = String(raw).trim();
+                if (!s || s === '-') return null;
+                let m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+                if (m) return { year: parseInt(m[1], 10), month: parseInt(m[2], 10), day: parseInt(m[3], 10) };
+                m = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})/);
+                if (m) {
+                    let y = parseInt(m[3], 10);
+                    if (y < 100) y += 2000;
+                    const p1 = parseInt(m[1], 10);
+                    const p2 = parseInt(m[2], 10);
+                    if (p2 > 12 && p1 >= 1 && p1 <= 12) return { day: p2, month: p1, year: y };
+                    if (p1 > 12 && p2 >= 1 && p2 <= 12) return { day: p1, month: p2, year: y };
+                    return { day: p1, month: p2, year: y };
+                }
+                return null;
+            };
+
+            const idxArea = findIdx(['AREA BUSINESS'], h => h.includes('AREA BUSINESS'));
+            const idxPm = findIdx(['PM AREA', 'PM'], h => h === 'PM' || h.includes('PM AREA'));
+            const idxFaId = findIdx(['FA ID'], h => h.includes('FA ID'));
+            const idxNomen = findIdx(['NOMEN'], h => h.includes('NOMEN'));
+            const idxEntity = findIdx(['ENTITY NAME'], h => h.includes('ENTITY') || h.includes('NAMA'));
+            const idxAddress = findIdx(['ADDRESS'], h => h.includes('ADDRESS') || h.includes('ALAMAT'));
+            const idxSubkon = findIdx(['SUBKON 2', 'SUBKON'], h => h.includes('SUBKON'));
+            const idxStatus = findIdx(['FA STATUS 2', 'FA STATUS', 'STATUS'], h => h.includes('STATUS') && !h.includes('PENDING'));
+            const idxFaDit = findIdx(['FA DITERIMA'], h => h.includes('FA DITERIMA'));
+            const idxRecDt = findIdx(['RECEIVED DT', 'RECEIVE DATE'], h => h.includes('RECEIVED') || h.includes('RECEIVE'));
+            const idxWorkDt = findIdx(['WORK DATE', 'WORK DT'], h => (h.includes('WORK') || h.includes('KERJA')) && (h.includes('DATE') || h.includes('DT') || h.includes('TGL')));
+            const idxDayRec = findIdx(['DAY RECEIVE DATE'], h => h.includes('DAY') && h.includes('REC'));
+            const idxMonthRec = findIdx(['MONTH RECEIVE DATE'], h => h.includes('MONTH') && h.includes('REC'));
+            const idxYearRec = findIdx(['YEAR RECEIVE DATE'], h => h.includes('YEAR') && h.includes('REC'));
+            const idxTglWork = findIdx(['TGL WORK DATE', 'DAY WORK DATE'], h => (h.includes('TGL') || h.includes('DAY')) && h.includes('WORK'));
+            const idxMonthWork = findIdx(['MONTH DATE', 'MONTH WORK DATE'], h => (h.includes('MONTH') || h.includes('BULAN')) && (h.includes('WORK') || h === 'MONTH DATE'));
+            const idxYearWork = findIdx(['YEAR WORK DATE', 'YEAR DATE'], h => (h.includes('YEAR') || h.includes('TAHUN')) && (h.includes('WORK') || h === 'YEAR DATE'));
+            const idxMingguan = findIdx(['MINGGUAN'], h => h.includes('MINGGUAN'));
+            const idxPending2 = (() => {
+                const typo = headers.indexOf('PENDING SATTUS 2');
+                if (typo >= 0) return typo;
+                const std = headers.indexOf('PENDING STATUS 2');
+                if (std >= 0) return std;
+                return headers.findIndex(h => h.includes('PENDING') && h.includes('2'));
+            })();
+            const idxGmap = headers.findIndex(h => ['GMAP', 'MAPS', 'KOORDINAT', 'LOKASI'].some(k => h.includes(k)));
+
+            const newPre = {};
+            const newY26 = {};
+            const newRecMat = {};
+            const newDoneMat = {};
+            const wkMap = {};
+            const wkSet = new Set();
+            const parsedRows = [];
+
+            CANONICAL_AREAS.forEach(a => {
+                newPre[a] = { canceled: 0, pending: 0, selesai: 0 };
+                newY26[a] = { canceled: 0, pending: 0, selesai: 0 };
+                wkMap[a] = {};
+            });
+            for (let m = 1; m <= 12; m++) {
+                newRecMat[m] = createEmptyMatrix31();
+                newDoneMat[m] = createEmptyMatrix31();
+            }
+
+            let validCount = 0;
+
+            for (let r = headerRowIdx + 1; r < allRows.length; r++) {
+                const row = allRows[r];
+                if (!row || row.length < 2) continue;
+
+                const rawArea = idxArea >= 0 ? (row[idxArea] || '').trim() : '';
+                const rawPmCol = idxPm >= 0 ? (row[idxPm] || '').trim() : '';
+                if (isExcludedRccOrIrsyad(rawArea, rawPmCol)) continue;
+
+                const area = normalizeBusinessArea(rawArea);
+                if (!area) continue;
+
+                const statusRaw = (idxStatus >= 0 ? (row[idxStatus] || '') : '').trim().toLowerCase();
+                if (!statusRaw || statusRaw === '-') continue;
+
+                let statusKey = 'pending';
+                let statusLabel = 'Pending';
+                if (statusRaw.includes('cancel') || statusRaw.includes('batal') || statusRaw.includes('tolak')) {
+                    statusKey = 'canceled';
+                    statusLabel = 'Canceled';
+                } else if (statusRaw.includes('selesai') || statusRaw.includes('done') || statusRaw.includes('terpasang') || statusRaw.includes('complet')) {
+                    statusKey = 'selesai';
+                    statusLabel = 'Selesai Dikerjakan';
+                }
+
+                validCount++;
+                const faDitRaw = idxFaDit >= 0 ? (row[idxFaDit] || '').trim() : '';
+                const yrRec = idxYearRec >= 0 ? parseYear(row[idxYearRec]) : NaN;
+                const isPre2026 = faDitRaw.includes('<') ? true : (faDitRaw === '2026' ? false : (!isNaN(yrRec) && yrRec < 2026));
+
+                if (isPre2026) newPre[area][statusKey]++;
+                else newY26[area][statusKey]++;
+
+                const recDtStr = idxRecDt >= 0 ? (row[idxRecDt] || '').trim() : '-';
+                const recObj = parseDateParts(recDtStr);
+                const dRec = (idxDayRec >= 0 && !isNaN(parseInt(row[idxDayRec], 10))) ? parseInt(row[idxDayRec], 10) : (recObj ? recObj.day : NaN);
+                const mRec = (idxMonthRec >= 0 && !isNaN(parseMonth(row[idxMonthRec]))) ? parseMonth(row[idxMonthRec]) : (recObj ? recObj.month : NaN);
+                const yRec = !isNaN(yrRec) ? yrRec : (recObj ? recObj.year : NaN);
+
+                if (yRec === 2026 && mRec >= 1 && mRec <= 12 && dRec >= 1 && dRec <= 31) {
+                    newRecMat[mRec][area][dRec - 1]++;
+                }
+
+                const workDtStr = idxWorkDt >= 0 ? (row[idxWorkDt] || '').trim() : '-';
+                const workObj = parseDateParts(workDtStr);
+                const tglW = (idxTglWork >= 0 && !isNaN(parseInt(row[idxTglWork], 10))) ? parseInt(row[idxTglWork], 10) : NaN;
+                const mW = (idxMonthWork >= 0 && !isNaN(parseMonth(row[idxMonthWork]))) ? parseMonth(row[idxMonthWork]) : NaN;
+                const yW = (idxYearWork >= 0 && !isNaN(parseYear(row[idxYearWork]))) ? parseYear(row[idxYearWork]) : NaN;
+
+                const effDayW = (workObj && workObj.day >= 1 && workObj.day <= 31) ? workObj.day : (!isNaN(tglW) ? tglW : NaN);
+                const effMonthW = (workObj && workObj.month >= 1 && workObj.month <= 12) ? workObj.month : (!isNaN(mW) ? mW : NaN);
+                const effYearW = (workObj && workObj.year >= 2000) ? workObj.year : (!isNaN(yW) ? yW : NaN);
+
+                let wkStr = (idxMingguan >= 0 && row[idxMingguan]) ? row[idxMingguan].trim() : '-';
+                if (effYearW === 2026 && statusKey === 'selesai' && effMonthW >= 1 && effMonthW <= 12 && effDayW >= 1 && effDayW <= 31) {
+                    newDoneMat[effMonthW][area][effDayW - 1]++;
+                    if ((!wkStr || wkStr === '-') && effMonthW === 11) {
+                        if (effDayW <= 7) wkStr = '01 Nov 2026 s/d 07 Nov 2026';
+                        else if (effDayW <= 14) wkStr = '08 Nov 2026 s/d 14 Nov 2026';
+                        else if (effDayW <= 21) wkStr = '15 Nov 2026 s/d 21 Nov 2026';
+                        else wkStr = '22 Nov 2026 s/d 30 Nov 2026';
+                    }
+                    if (wkStr && wkStr !== '-') {
+                        wkSet.add(wkStr);
+                        wkMap[area][wkStr] = (wkMap[area][wkStr] || 0) + 1;
+                    }
+                }
+
+                const pend2 = (idxPending2 >= 0 && row[idxPending2]) ? row[idxPending2].trim() : '-';
+
+                parsedRows.push({
+                    faId: idxFaId >= 0 ? (row[idxFaId] || '-').trim() : `ROW-${validCount}`,
+                    nomen: idxNomen >= 0 ? (row[idxNomen] || '-').trim() : '-',
+                    entity: idxEntity >= 0 ? (row[idxEntity] || '-').trim() : '-',
+                    address: idxAddress >= 0 ? (row[idxAddress] || '-').trim() : '-',
+                    gmap: idxGmap >= 0 ? (row[idxGmap] || '-').trim() : '-',
+                    pm: AREA_TO_PM[area] || '-',
+                    area,
+                    subkon: (idxSubkon >= 0 && row[idxSubkon] && row[idxSubkon].trim() !== '-') ? row[idxSubkon].trim() : '-',
+                    status: statusLabel,
+                    periode: isPre2026 ? '<2026' : '2026',
+                    recDt: recDtStr || '-',
+                    workDt: workDtStr || '-',
+                    recYear: yRec,
+                    recMonth: mRec,
+                    recDay: dRec,
+                    workYear: effYearW,
+                    workMonth: effMonthW,
+                    workDay: effDayW,
+                    mingguan: wkStr || '-',
+                    pendingStatus2: pend2 || '-'
+                });
+            }
+
+            if (validCount === 0) throw new Error("Tidak ada baris data non-RCC valid pada CSV.");
+
+            const sortedWeeks = Array.from(wkSet).sort((a, b) => a.localeCompare(b));
+            const finalWeeklyByArea = {};
+            CANONICAL_AREAS.forEach(a => {
+                finalWeeklyByArea[a] = sortedWeeks.map(w => wkMap[a][w] || 0);
+            });
+
+            const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const diag = `${sourceLabel}: ${fmt(validCount)} FA • Sync ${nowStr}`;
+
+            appData = {
+                isCustom: true,
+                totalRows: validCount,
+                diagnostics: diag,
+                pre2026: newPre,
+                year2026: newY26,
+                diterimaByMonth: newRecMat,
+                dikerjakanByMonth: newDoneMat,
+                weeklyLabels: sortedWeeks.length > 0 ? sortedWeeks : ["Belum ada interval MINGGUAN"],
+                weeklyByArea: finalWeeklyByArea,
+                rawRows: parsedRows,
+                isSampleExplorer: false
+            };
+
+            return diag;
+        }
+
+        function handleCsvPayload(csvText, sourceLabel = 'CSV') {
+            try {
+                const diag = parseSheetFaDjpPcs(csvText, sourceLabel);
+                refreshAllSheets();
+                showToast(diag, 'success');
+                return true;
+            } catch (err) {
+                showToast(err.message, 'error');
+                return false;
+            }
+        }
+
+        async function loadGsheetFromUrl(rawUrl, options = {}) {
+            const { silentOnFail = false } = options;
+            const url = (rawUrl || '').trim();
+            if (!url) return false;
+
+            saveGsheetUrl(url);
+            const icon = document.getElementById('iconSyncGsheet');
+            if (icon) icon.classList.add('animate-spin');
+
+            const ts = Date.now();
+            const addTs = u => u + (u.includes('?') ? `&_ts=${ts}` : `?_ts=${ts}`);
+            const exportUrl = addTs(url);
+            const gvizUrl = addTs(FALLBACK_GVIZ_CSV_URL);
+
+            const candidates = [
+                { label: 'Export CSV', endpoint: exportUrl },
+                { label: 'GViz CSV', endpoint: gvizUrl },
+                { label: 'Proxy 1', endpoint: `https://api.allorigins.win/raw?url=${encodeURIComponent(exportUrl)}` },
+                { label: 'Proxy 2', endpoint: `https://corsproxy.io/?${encodeURIComponent(gvizUrl)}` }
+            ];
+
+            let lastErr = null;
+            try {
+                for (const c of candidates) {
+                    try {
+                        const resp = await fetch(c.endpoint, { cache: 'no-store' });
+                        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                        const txt = await resp.text();
+                        if (!txt || txt.trim().startsWith('<!DOCTYPE html') || txt.trim().startsWith('<html')) {
+                            throw new Error('Respons HTML diterima (pastikan Google Sheet dipublikasikan sebagai CSV).');
+                        }
+                        return handleCsvPayload(txt, `GSheet Live (${c.label})`);
+                    } catch (e) {
+                        lastErr = e;
+                    }
+                }
+                throw lastErr || new Error('Gagal terhubung ke Google Sheets.');
+            } catch (err) {
+                if (!silentOnFail) {
+                    showToast(`Sync GSheet gagal (${err.message}). Menampilkan data aktif.`, 'error');
+                }
+                return false;
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
+            }
+        }
+
+        async function syncConfiguredGoogleSheet(showFeedback = true) {
+            if (showFeedback) showToast('Menyinkronkan data Google Sheets...', 'success');
+            return await loadGsheetFromUrl(getSavedGsheetUrl(), { silentOnFail: !showFeedback });
+        }
+
+        function exportDashboardCSV() {
+            const rows = (explorerState.filteredRows && explorerState.filteredRows.length > 0)
+                ? explorerState.filteredRows
+                : (appData.rawRows || []);
+            if (!rows.length) {
+                showToast('Tidak ada data untuk diekspor.', 'error');
+                return;
+            }
+            const headers = [
+                "FA ID", "NOMEN", "ENTITY NAME", "ADDRESS", "GMAP", "PM AREA",
+                "AREA BUSINESS", "SUBKON 2", "FA STATUS 2", "PERIODE",
+                "RECEIVED DT", "WORK DATE", "MINGGUAN", "PENDING STATUS 2"
+            ];
+            const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+            const lines = [
+                headers.join(';'),
+                ...rows.map(r => [
+                    r.faId, r.nomen, r.entity, r.address, buildGoogleMapsUrl(r) || '-', r.pm,
+                    r.area, r.subkon, r.status, r.periode,
+                    r.recDt, r.workDt, r.mingguan, r.pendingStatus2
+                ].map(esc).join(';'))
+            ];
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `monitoring_fa_all_area_${rows.length}_rows.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Berhasil mengunduh ${fmt(rows.length)} baris CSV.`);
+        }
+
+        function refreshAllSheets() {
+            renderTopPmFilterBar();
+            renderSlicers();
+            renderTopSection();
+            renderDailyMatrixSection();
+            renderAllProgressModules();
+            renderPendingStatus2Sheet();
+            populateExplorerDropdowns();
+            applyExplorerFilters();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshAllSheets();
+            syncConfiguredGoogleSheet(false);
+        });
+    </script>
+</body>
+</html>
