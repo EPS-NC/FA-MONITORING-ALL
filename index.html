@@ -2343,7 +2343,35 @@
 
             if (validCount === 0) throw new Error("Tidak ada baris data non-RCC valid pada CSV.");
 
-            const sortedWeeks = Array.from(wkSet).sort((a, b) => a.localeCompare(b));
+            const parseWeeklyStartSortKey = (wkLabel) => {
+                const startPart = String(wkLabel || '').split(/\s+s\/d\s+/i)[0].trim();
+                const match = startPart.match(/^(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{2,4}))?/);
+                if (!match) return Number.MAX_SAFE_INTEGER;
+
+                const day = parseInt(match[1], 10);
+                const monKey = match[2].toUpperCase();
+                let monNum = NaN;
+                for (const [k, v] of Object.entries(monthMap)) {
+                    if (monKey === k || monKey.startsWith(k)) {
+                        monNum = v;
+                        break;
+                    }
+                }
+                if (isNaN(day) || isNaN(monNum)) return Number.MAX_SAFE_INTEGER;
+
+                let yrNum = match[3] ? parseInt(match[3], 10) : 2026;
+                if (yrNum < 100) yrNum += 2000;
+
+                return yrNum * 10000 + monNum * 100 + day;
+            };
+
+            const sortedWeeks = Array.from(wkSet).sort((a, b) => {
+                const keyA = parseWeeklyStartSortKey(a);
+                const keyB = parseWeeklyStartSortKey(b);
+                if (keyA !== keyB) return keyA - keyB;
+                return a.localeCompare(b);
+            });
+
             const finalWeeklyByArea = {};
             CANONICAL_AREAS.forEach(a => {
                 finalWeeklyByArea[a] = sortedWeeks.map(w => wkMap[a][w] || 0);
