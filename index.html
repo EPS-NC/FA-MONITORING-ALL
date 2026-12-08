@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
-        // Konfigurasi tema dasar hitam soft dan biru pekat/solid pada modul tanpa nuansa putih pucat atau efek neon
+        // Konfigurasi tema eye-comfort (slate gelap lembut & navy redup yang nyaman di mata, tanpa silau)
         tailwind.config = {
             theme: {
                 extend: {
@@ -24,15 +24,15 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        pitch: '#12151C',
-                        card: '#1D4ED8',
-                        cardHover: '#1E40AF',
-                        borderSubtle: '#60A5FA',
-                        skySoft: '#1E3A8A',
-                        skyLight: '#1D4ED8',
-                        skyMid: '#2563EB',
-                        skyAccent: '#3B82F6',
-                        skyDeep: '#172554',
+                        pitch: '#0F141C',
+                        card: '#182232',
+                        cardHover: '#1F2C40',
+                        borderSubtle: '#2D3E57',
+                        skySoft: '#162030',
+                        skyLight: '#24344D',
+                        skyMid: '#334E73',
+                        skyAccent: '#4B72A6',
+                        skyDeep: '#121A27',
                     }
                 }
             }
@@ -40,65 +40,65 @@
     </script>
 
     <style>
-        /* Penyelarasan angka tabular, latar dasar abu-abu terang lembut, dan biru solid pekat pada seluruh modul */
+        /* Penyelarasan angka tabular dan palet warna redup yang nyaman di mata */
         .tabular-nums { font-variant-numeric: tabular-nums; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #172554; }
-        ::-webkit-scrollbar-thumb { background: #3B82F6; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #60A5FA; }
+        ::-webkit-scrollbar-track { background: #121A27; }
+        ::-webkit-scrollbar-thumb { background: #334E73; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B72A6; }
 
         .text-gradient {
-            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+            background: linear-gradient(135deg, #7AA2D6 0%, #5B85BD 55%, #3B6396 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .bg-gradient-accent {
-            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+            background: linear-gradient(135deg, #273D5E 0%, #324E78 100%);
         }
         .glass-card {
-            background: linear-gradient(165deg, #1E40AF 0%, #1D4ED8 55%, #1E3A8A 100%);
-            border: 1px solid #60A5FA;
-            color: #F8FAFC;
+            background: linear-gradient(170deg, #192436 0%, #151F2E 100%);
+            border: 1px solid #2A3B54;
+            color: #E2E8F0;
         }
         .module-header-grad {
-            background: linear-gradient(90deg, #172554 0%, #1E3A8A 55%, #1E40AF 100%);
+            background: linear-gradient(90deg, #131C2B 0%, #1B283D 100%);
         }
         .module-subpanel-grad {
-            background: linear-gradient(180deg, #172554 0%, #1E3A8A 100%);
-            border: 1px solid #3B82F6;
+            background: linear-gradient(180deg, #121A26 0%, #162133 100%);
+            border: 1px solid #26364D;
         }
         .sticky-col-left {
             position: sticky;
             left: 0;
             z-index: 10;
-            background: linear-gradient(90deg, #172554 0%, #1E3A8A 100%);
-            color: #F8FAFC;
+            background: #141D2B;
+            color: #E2E8F0;
         }
         .sticky-col-right {
             position: sticky;
             right: 0;
             z-index: 10;
-            background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 100%);
-            color: #F8FAFC;
+            background: #182336;
+            color: #F1F5F9;
         }
         tr:hover .sticky-col-left,
         tr:hover .sticky-col-right {
-            background: linear-gradient(90deg, #2563EB 0%, #1D4ED8 100%);
+            background: #202E45;
             color: #FFFFFF;
         }
     </style>
 </head>
-<body class="bg-[#12151C] text-slate-100 font-sans antialiased selection:bg-blue-700 selection:text-white min-h-screen flex flex-col">
+<body class="bg-[#0F141C] text-slate-200 font-sans antialiased selection:bg-slate-700 selection:text-white min-h-screen flex flex-col">
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Top Header, Topmost PM Area Filter & Multi-Sheet Navigation -->
-    <header class="sticky top-0 z-30 bg-[#161A23] border-b border-slate-800">
+    <header class="sticky top-0 z-30 bg-[#131923] border-b border-slate-800/90">
         <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-0">
             <!-- Top Row: Title & Actions -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-11 rounded-xl bg-blue-950 border border-blue-500 px-1.5 py-1 flex items-center justify-center shrink-0" title="ABJ - Air Bersih Jakarta">
+                    <div class="w-12 h-11 rounded-xl bg-slate-900 border border-slate-700 px-1.5 py-1 flex items-center justify-center shrink-0" title="ABJ - Air Bersih Jakarta">
                         <svg viewBox="0 0 140 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ABJ Air Bersih Jakarta">
                             <defs>
                                 <linearGradient id="abjWaveGrad" x1="0%" y1="75%" x2="100%" y2="25%">
@@ -107,69 +107,63 @@
                                     <stop offset="100%" stop-color="#1d4ed8" />
                                 </linearGradient>
                             </defs>
-                            <path d="M27 8 L45 64 L35 64 L27 38 L19 64 L9 64 Z" fill="#FFFFFF" />
-                            <path d="M51 8 H68 C76 8 81 12 81 19 C81 24 78 28 73 30 C79 32 83 37 83 44 C83 54 76 60 66 60 H51 V8 Z M60 16 V27 H67 C70 27 72 25 72 21.5 C72 18 70 16 67 16 H60 Z M60 35 V52 H66.5 C71 52 74 49 74 43.5 C74 38 71 35 66.5 35 H60 Z" fill="#FFFFFF" />
-                            <path d="M104 8 H114 V44 C114 55 107 61 96 61 C89 61 84 58 81 53 L88 47 C90 50 93 52 96.5 52 C101.5 52 104 49 104 43.5 V8 Z" fill="#FFFFFF" />
+                            <path d="M27 8 L45 64 L35 64 L27 38 L19 64 L9 64 Z" fill="#F1F5F9" />
+                            <path d="M51 8 H68 C76 8 81 12 81 19 C81 24 78 28 73 30 C79 32 83 37 83 44 C83 54 76 60 66 60 H51 V8 Z M60 16 V27 H67 C70 27 72 25 72 21.5 C72 18 70 16 67 16 H60 Z M60 35 V52 H66.5 C71 52 74 49 74 43.5 C74 38 71 35 66.5 35 H60 Z" fill="#F1F5F9" />
+                            <path d="M104 8 H114 V44 C114 55 107 61 96 61 C89 61 84 58 81 53 L88 47 C90 50 93 52 96.5 52 C101.5 52 104 49 104 43.5 V8 Z" fill="#F1F5F9" />
                             <path d="M4 63 C22 44, 48 36, 74 34 C93 32.5, 107 26, 117 17 C115 26, 103 38, 77 42 C52 46, 28 53, 12 64 Z" fill="url(#abjWaveGrad)" />
-                            <text x="70" y="77" text-anchor="middle" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.4">Air Bersih Jakarta</text>
+                            <text x="70" y="77" text-anchor="middle" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.4">Air Bersih Jakarta</text>
                         </svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-2.5 flex-wrap">
-                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
-                                Monitoring FA ALL Area <span class="text-sky-300" id="headerPmSuffix">(All PM)</span>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-100">
+                                Monitoring FA ALL Area <span class="text-sky-300/90" id="headerPmSuffix">(All PM)</span>
                             </h1>
-                            <span id="datasetSourceBadge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-blue-800 text-white border border-blue-400 tabular-nums">
-                                Menunggu Sync GSheet (0 FA)
-                            </span>
-                            <span class="px-2.5 py-0.5 text-[10px] font-semibold rounded-full bg-blue-900 text-sky-100 border border-blue-500" title="Area PCC / RCC (PM Pak Irsyad) otomatis dikecualikan dari seluruh perhitungan">
-                                15 Area • 4 PM (186 FA/hari)
-                            </span>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-                    <button type="button" onclick="syncConfiguredGoogleSheet(true)" id="btnSyncGsheetHeader" class="px-3 py-2 text-xs font-semibold rounded-xl bg-blue-900 hover:bg-blue-800 text-white border border-blue-400 transition flex items-center gap-1.5" title="Sinkronkan ulang data dari URL Google Sheets CSV">
-                        <svg id="iconSyncGsheet" class="w-3.5 h-3.5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <button type="button" onclick="syncConfiguredGoogleSheet(true)" id="btnSyncGsheetHeader" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition flex items-center gap-1.5" title="Sinkronkan ulang data dari URL Google Sheets CSV">
+                        <svg id="iconSyncGsheet" class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         <span>Sync GSheet Live</span>
                     </button>
-                    <button type="button" onclick="exportDashboardCSV()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-blue-700 text-white border border-sky-300 transition flex items-center gap-2" title="Download data dalam format CSV">
-                        <svg class="w-4 h-4 text-sky-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <button type="button" onclick="exportDashboardCSV()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-slate-700 text-slate-100 border border-slate-500 transition flex items-center gap-2" title="Download data dalam format CSV">
+                        <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                         <span>Export CSV</span>
                     </button>
                 </div>
             </div>
 
             <!-- TOPMOST FILTER BAR: FILTER PM AREA PALING ATAS -->
-            <div class="py-2.5 px-3.5 mb-2 rounded-xl bg-gradient-to-r from-blue-950 via-blue-800 to-blue-700 border border-blue-400 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="py-2.5 px-3.5 mb-2 rounded-xl bg-[#182232] border border-slate-700/90 text-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-100 flex items-center gap-1.5 mr-1">
-                        <svg class="w-3.5 h-3.5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5 mr-1">
+                        <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         Filter PM Area:
                     </span>
                     <div id="topPmFilterButtonsContainer" class="flex flex-wrap items-center gap-1.5"></div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span class="text-sky-200">Lokasi Area PM:</span>
-                    <span id="pmAreaScopeSummary" class="px-2.5 py-0.5 rounded-lg bg-blue-950 border border-blue-400 text-white font-semibold">15 Lokasi (4 PM)</span>
+                    <span class="text-slate-400">Lokasi Area PM:</span>
+                    <span id="pmAreaScopeSummary" class="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-semibold">15 Lokasi (4 PM)</span>
                 </div>
             </div>
 
             <!-- Workbook Sheet Tabs -->
             <nav class="flex items-center gap-1.5 overflow-x-auto pt-1" aria-label="Sheet Navigation">
-                <button type="button" onclick="switchSheet('pivot')" id="sheetTab-pivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-500 bg-blue-800 text-white flex items-center gap-2 whitespace-nowrap">
-                    <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+                <button type="button" onclick="switchSheet('pivot')" id="sheetTab-pivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-slate-700 bg-[#1B2638] text-slate-100 flex items-center gap-2 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-sky-400/80"></span>
                     <span>Dashboard Analisa &amp; Tren</span>
                 </button>
-                <button type="button" onclick="switchSheet('pendingPivot')" id="sheetTab-pendingPivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition">
-                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                <button type="button" onclick="switchSheet('pendingPivot')" id="sheetTab-pendingPivot" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-slate-800 bg-[#131A26] text-slate-400 hover:bg-[#182232] hover:text-slate-200 flex items-center gap-2 whitespace-nowrap transition">
+                    <span class="w-2 h-2 rounded-full bg-slate-500"></span>
                     <span>Analisa Pending Status 2</span>
                 </button>
-                <button type="button" onclick="switchSheet('explorer')" id="sheetTab-explorer" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition">
-                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <button type="button" onclick="switchSheet('explorer')" id="sheetTab-explorer" class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-slate-800 bg-[#131A26] text-slate-400 hover:bg-[#182232] hover:text-slate-200 flex items-center gap-2 whitespace-nowrap transition">
+                    <span class="w-2 h-2 rounded-full bg-slate-500"></span>
                     <span>Tampilan data detail</span>
-                    <span id="explorerRowBadge" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-blue-800 text-white border border-blue-400">Data</span>
+                    <span id="explorerRowBadge" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-slate-200 border border-slate-600">Data</span>
                 </button>
             </nav>
         </div>
@@ -178,57 +172,57 @@
     <!-- ===================================================================== -->
     <!-- SHEET 1: DASHBOARD ANALISA & TREN                                     -->
     <!-- ===================================================================== -->
-    <main id="sheetView-pivot" class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#12151C]">
+    <main id="sheetView-pivot" class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#0F141C]">
 
         <!-- Dynamic Bisnis Area Location Filter Bar -->
         <section class="glass-card rounded-2xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5" id="globalAreaFilterContainer"></div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-950 text-white border border-blue-400 active-pm-badge">(All PM)</span>
-                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-700 text-white border border-sky-300 active-area-badge">(All 15 Area)</span>
+                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-900 text-slate-200 border border-slate-700 active-pm-badge">(All PM)</span>
+                <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#24344D] text-slate-100 border border-slate-600 active-area-badge">(All 15 Area)</span>
             </div>
         </section>
 
         <!-- KPI Quick Strip -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="kpiCards"></section>
 
-        <!-- SECTION 1: RINGKASAN PIVOT FA DITERIMA PCS - DJP (3 CARDS) -->
+        <!-- SECTION 1: RINGKASAN PIVOT FA DITERIMA (3 CARDS) -->
         <section class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5">
             <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                <div class="px-4 py-3.5 border-b border-slate-700/80 flex items-center justify-between module-header-grad">
                     <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Keseluruhan / All</span>
-                        <h2 class="text-sm font-bold text-white">FA DITERIMA</h2>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Keseluruhan / All</span>
+                        <h2 class="text-sm font-bold text-slate-100">FA DITERIMA</h2>
                     </div>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-900 border border-blue-400 text-white font-semibold">All Time</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-semibold">All Time</span>
                 </div>
-                <div class="overflow-x-auto flex-1 bg-blue-950">
+                <div class="overflow-x-auto flex-1 bg-[#121A26]">
                     <table class="w-full text-xs text-left border-collapse tabular-nums" id="tableOverall"></table>
                 </div>
             </div>
 
             <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                <div class="px-4 py-3.5 border-b border-slate-700/80 flex items-center justify-between module-header-grad">
                     <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Periode Historis</span>
-                        <h2 class="text-sm font-bold text-white">FA DITERIMA (&lt; 2026)</h2>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Periode Historis</span>
+                        <h2 class="text-sm font-bold text-slate-100">FA DITERIMA (&lt; 2026)</h2>
                     </div>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-900 border border-blue-400 text-white font-semibold">&lt;2026</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-semibold">&lt;2026</span>
                 </div>
-                <div class="overflow-x-auto flex-1 bg-blue-950">
+                <div class="overflow-x-auto flex-1 bg-[#121A26]">
                     <table class="w-full text-xs text-left border-collapse tabular-nums" id="tablePre2026"></table>
                 </div>
             </div>
 
             <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-                <div class="px-4 py-3.5 border-b border-blue-400/50 flex items-center justify-between module-header-grad">
+                <div class="px-4 py-3.5 border-b border-slate-700/80 flex items-center justify-between module-header-grad">
                     <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Periode Berjalan</span>
-                        <h2 class="text-sm font-bold text-white">FA DITERIMA (TAHUN 2026)</h2>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Periode Berjalan</span>
+                        <h2 class="text-sm font-bold text-slate-100">FA DITERIMA (TAHUN 2026)</h2>
                     </div>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-blue-700 border border-sky-300 text-white font-semibold">2026</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-[#24344D] border border-slate-500 text-slate-100 font-semibold">2026</span>
                 </div>
-                <div class="overflow-x-auto flex-1 bg-blue-950">
+                <div class="overflow-x-auto flex-1 bg-[#121A26]">
                     <table class="w-full text-xs text-left border-collapse tabular-nums" id="table2026"></table>
                 </div>
             </div>
@@ -236,27 +230,27 @@
 
         <!-- SECTION 2: MATRIKS HARIAN FA DITERIMA & DIKERJAKAN (1 - 31) -->
         <section class="glass-card rounded-2xl overflow-hidden">
-            <div class="p-4 sm:px-6 border-b border-blue-400/50 flex flex-col xl:flex-row xl:items-center justify-between gap-4 module-header-grad">
+            <div class="p-4 sm:px-6 border-b border-slate-700/80 flex flex-col xl:flex-row xl:items-center justify-between gap-4 module-header-grad">
                 <div>
-                    <h2 class="text-base font-bold text-white" id="matrixMainTitle">MATRIKS HARIAN FA DITERIMA &amp; DIKERJAKAN (2026)</h2>
-                    <p class="text-xs text-sky-200 mt-0.5">Distribusi harian tanggal 1 – 31 per Bisnis Area • Gradasi biru pekat beban harian</p>
+                    <h2 class="text-base font-bold text-slate-100" id="matrixMainTitle">MATRIKS HARIAN FA DITERIMA &amp; DIKERJAKAN (2026)</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Distribusi harian tanggal 1 – 31 per Bisnis Area • Gradasi warna tenang beban harian</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <div class="inline-flex p-1 rounded-xl bg-blue-950 border border-blue-500">
-                        <button type="button" onclick="setMatrixMetric('diterima')" id="btnMetricDiterima" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-white border border-sky-300">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-700">
+                        <button type="button" onclick="setMatrixMetric('diterima')" id="btnMetricDiterima" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-slate-100 border border-slate-500">
                             FA Diterima
                         </button>
-                        <button type="button" onclick="setMatrixMetric('dikerjakan')" id="btnMetricDikerjakan" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800">
+                        <button type="button" onclick="setMatrixMetric('dikerjakan')" id="btnMetricDikerjakan" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800">
                             FA Dikerjakan
                         </button>
-                        <button type="button" onclick="setMatrixMetric('both')" id="btnMetricBoth" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800">
+                        <button type="button" onclick="setMatrixMetric('both')" id="btnMetricBoth" class="px-3 py-1.5 text-xs font-medium rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800">
                             Tampilkan Keduanya (Stacked)
                         </button>
                     </div>
 
-                    <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-blue-950 border border-blue-500">
-                        <select id="matrixMonthSelect" onchange="setMatrixMonth(parseInt(this.value, 10))" class="bg-blue-900 text-white text-xs font-medium rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                    <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-700">
+                        <select id="matrixMonthSelect" onchange="setMatrixMonth(parseInt(this.value, 10))" class="bg-slate-800 text-slate-100 text-xs font-medium rounded-lg px-2.5 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
                             <option value="1">1 - Januari</option>
                             <option value="2">2 - Februari</option>
                             <option value="3">3 - Maret</option>
@@ -274,13 +268,13 @@
                 </div>
             </div>
 
-            <div id="dailyMatrixContainer" class="divide-y divide-blue-700/60"></div>
+            <div id="dailyMatrixContainer" class="divide-y divide-slate-800"></div>
 
-            <div class="px-4 py-2.5 bg-blue-950 border-t border-blue-500/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-100">
+            <div class="px-4 py-2.5 bg-[#121A26] border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                 <div class="flex items-center gap-4">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-800 border border-blue-400 inline-block"></span> Rendah</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 border border-sky-300 inline-block"></span> Menengah</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400 border border-sky-200 inline-block"></span> Tinggi</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#1B2B42] border border-slate-600 inline-block"></span> Rendah</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#274063] border border-slate-500 inline-block"></span> Menengah</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#365A8C] border border-sky-400/60 inline-block"></span> Tinggi</span>
                 </div>
                 <span>Geser tabel ke kanan/kiri untuk melihat tanggal 1 – 31 &rarr;</span>
             </div>
@@ -290,12 +284,12 @@
         <section class="space-y-4">
             <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-blue-950 border border-blue-400 flex items-center justify-center text-sky-200 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-300 shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-white">Slicer Bisnis Area (Lokasi Milik PM Aktif)</h3>
-                        <p class="text-xs text-sky-200">Menampilkan lokasi bisnis area sesuai PM terpilih untuk Progress Bulanan, Mingguan, dan Harian</p>
+                        <h3 class="text-sm font-bold text-slate-100">Slicer Bisnis Area (Lokasi Milik PM Aktif)</h3>
+                        <p class="text-xs text-slate-400">Menampilkan lokasi bisnis area sesuai PM terpilih untuk Progress Bulanan, Mingguan, dan Harian</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-1.5" id="slicerButtonsContainer"></div>
@@ -303,28 +297,28 @@
 
             <!-- Module A: Progress Bulanan 2026 -->
             <div class="glass-card rounded-2xl p-4 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-700/80">
                     <div>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul A • Month Date (Jan – Des 2026)</span>
-                        <h3 class="text-base font-bold text-white">PROGRESS BULANAN 2026</h3>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul A • Month Date (Jan – Des 2026)</span>
+                        <h3 class="text-base font-bold text-slate-100">PROGRESS BULANAN 2026</h3>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-sky-100 font-medium">PM &amp; Area:</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white text-xs font-semibold active-pm-badge">(All PM)</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge">(All 15 Area)</span>
+                        <span class="text-xs text-slate-400 font-medium">PM &amp; Area:</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold active-pm-badge">(All PM)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#24344D] border border-slate-600 text-slate-100 text-xs font-semibold active-area-badge">(All 15 Area)</span>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                     <div class="lg:col-span-4 xl:col-span-3 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
-                        <div class="overflow-y-auto max-h-[340px] flex-1 bg-blue-950">
+                        <div class="overflow-y-auto max-h-[340px] flex-1 bg-[#121A26]">
                             <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressMonthly"></table>
                         </div>
                     </div>
                     <div class="lg:col-span-8 xl:col-span-9 module-subpanel-grad rounded-xl p-4 flex flex-col justify-between min-h-[320px]">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-semibold text-white">Grafik Count of FA ID Selesai Dikerjakan per Bulan (2026)</span>
-                            <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="monthlyTotalLabel">Grand Total: 0</span>
+                            <span class="text-xs font-semibold text-slate-200">Grafik Count of FA ID Selesai Dikerjakan per Bulan (2026)</span>
+                            <span class="text-xs font-mono font-bold text-sky-300 tabular-nums" id="monthlyTotalLabel">Grand Total: 0</span>
                         </div>
                         <div class="relative flex-1 w-full min-h-[260px]">
                             <canvas id="chartMonthly"></canvas>
@@ -336,24 +330,24 @@
             <!-- Module B & Module C Grid -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
                 <div class="xl:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col">
-                    <div class="flex items-start justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                    <div class="flex items-start justify-between gap-2 pb-4 mb-4 border-b border-slate-700/80">
                         <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul B • Kolom MINGGUAN (2026)</span>
-                            <h3 class="text-base font-bold text-white">PROGRESS MINGGUAN 2026</h3>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul B • Kolom MINGGUAN (2026)</span>
+                            <h3 class="text-base font-bold text-slate-100">PROGRESS MINGGUAN 2026</h3>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#24344D] border border-slate-600 text-slate-100 text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
                     </div>
 
                     <div class="space-y-4 flex-1 flex flex-col">
                         <div class="module-subpanel-grad rounded-xl overflow-hidden">
-                            <div class="overflow-y-auto max-h-[220px] bg-blue-950">
+                            <div class="overflow-y-auto max-h-[220px] bg-[#121A26]">
                                 <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressWeekly"></table>
                             </div>
                         </div>
                         <div class="module-subpanel-grad rounded-xl p-3.5 flex-1 flex flex-col min-h-[240px]">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold text-white">Tren Interval Mingguan</span>
-                                <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="weeklyTotalLabel">Grand Total: 0</span>
+                                <span class="text-xs font-semibold text-slate-200">Tren Interval Mingguan</span>
+                                <span class="text-xs font-mono font-bold text-sky-300 tabular-nums" id="weeklyTotalLabel">Grand Total: 0</span>
                             </div>
                             <div class="relative flex-1 w-full min-h-[190px]">
                                 <canvas id="chartWeekly"></canvas>
@@ -364,13 +358,13 @@
 
                 <!-- Module C: Progress Harian (Pure Line Chart #chartDaily) -->
                 <div class="xl:col-span-7 glass-card rounded-2xl p-4 sm:p-6 flex flex-col">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-700/80">
                         <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul C • Tgl Work Date (1 – 31)</span>
-                            <h3 class="text-base font-bold text-white">PROGRESS HARIAN 2026</h3>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul C • Tgl Work Date (1 – 31)</span>
+                            <h3 class="text-base font-bold text-slate-100">PROGRESS HARIAN 2026</h3>
                         </div>
                         <div class="flex items-center gap-2">
-                            <select id="dailyTrendMonthSelect" onchange="setDailyTrendMonth(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                            <select id="dailyTrendMonthSelect" onchange="setDailyTrendMonth(parseInt(this.value, 10))" class="bg-slate-900 text-slate-100 text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
                                 <option value="1">1 - Januari</option>
                                 <option value="2">2 - Februari</option>
                                 <option value="3">3 - Maret</option>
@@ -384,20 +378,20 @@
                                 <option value="11" selected>11 - November</option>
                                 <option value="12">12 - Desember</option>
                             </select>
-                            <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#24344D] border border-slate-600 text-slate-100 text-xs font-semibold active-area-badge shrink-0">(All 15 Area)</span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 items-stretch">
                         <div class="md:col-span-4 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
-                            <div class="overflow-y-auto max-h-[350px] flex-1 bg-blue-950">
+                            <div class="overflow-y-auto max-h-[350px] flex-1 bg-[#121A26]">
                                 <table class="w-full text-xs border-collapse tabular-nums" id="tableProgressDaily"></table>
                             </div>
                         </div>
                         <div class="md:col-span-8 module-subpanel-grad rounded-xl p-3.5 flex flex-col min-h-[290px]">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold text-white" id="dailyChartSubtitle">Grafik Tgl Work Date (November 2026)</span>
-                                <span class="text-xs font-mono font-bold text-sky-200 tabular-nums" id="dailyTotalLabel">Grand Total: 0</span>
+                                <span class="text-xs font-semibold text-slate-200" id="dailyChartSubtitle">Grafik Tgl Work Date (November 2026)</span>
+                                <span class="text-xs font-mono font-bold text-sky-300 tabular-nums" id="dailyTotalLabel">Grand Total: 0</span>
                             </div>
                             <div class="relative flex-1 w-full min-h-[235px]">
                                 <canvas id="chartDaily"></canvas>
@@ -409,14 +403,14 @@
 
             <!-- Module D: Hasil Harian vs Target Harian -->
             <div class="glass-card rounded-2xl p-4 sm:p-6">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-blue-400/50">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-700/80">
                     <div>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200">Modul D • Realisasi Selesai Dikerjakan vs Target Harian</span>
-                        <h3 class="text-base font-bold text-white">HASIL HARIAN VS TARGET HARIAN PER BISNIS AREA</h3>
-                        <p class="text-xs text-sky-100 mt-0.5" id="dailyTargetSubDescription">Perbandingan capaian harian terhadap target harian (186 FA/hari total 15 area aktif, non-RCC)</p>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul D • Realisasi Selesai Dikerjakan vs Target Harian</span>
+                        <h3 class="text-base font-bold text-slate-100">HASIL HARIAN VS TARGET HARIAN PER BISNIS AREA</h3>
+                        <p class="text-xs text-slate-400 mt-0.5" id="dailyTargetSubDescription">Perbandingan capaian harian terhadap target harian (186 FA/hari total 15 area aktif, non-RCC)</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <select id="dailyTargetMonthSelect" onchange="setDailyTargetMonth(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-blue-400 focus:outline-none focus:border-sky-300">
+                        <select id="dailyTargetMonthSelect" onchange="setDailyTargetMonth(parseInt(this.value, 10))" class="bg-slate-900 text-slate-100 text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
                             <option value="1">1 - Januari</option>
                             <option value="2">2 - Februari</option>
                             <option value="3">3 - Maret</option>
@@ -430,13 +424,13 @@
                             <option value="11" selected>11 - November</option>
                             <option value="12">12 - Desember</option>
                         </select>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-700 border border-sky-300 text-white text-xs font-mono font-semibold" id="dailyTargetRateBadge">Target: 186 FA/hari</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white text-xs font-semibold" id="dailyTargetAreaBadge">(All 15 Area)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#24344D] border border-slate-500 text-slate-100 text-xs font-mono font-semibold" id="dailyTargetRateBadge">Target: 186 FA/hari</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold" id="dailyTargetAreaBadge">(All 15 Area)</span>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-blue-400/50">
-                    <span class="text-xs font-semibold text-white">Filter Target per Area Bisnis (PM Aktif):</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-700/80">
+                    <span class="text-xs font-semibold text-slate-200">Filter Target per Area Bisnis (PM Aktif):</span>
                     <div class="flex flex-wrap items-center gap-1.5" id="dailyTargetAreaButtonsContainer"></div>
                 </div>
 
@@ -444,17 +438,17 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                     <div class="lg:col-span-4 xl:col-span-3 module-subpanel-grad rounded-xl overflow-hidden flex flex-col">
-                        <div class="overflow-y-auto max-h-[360px] flex-1 bg-blue-950">
+                        <div class="overflow-y-auto max-h-[360px] flex-1 bg-[#121A26]">
                             <table class="w-full text-xs border-collapse tabular-nums" id="tableDailyVsTarget"></table>
                         </div>
                     </div>
                     <div class="lg:col-span-8 xl:col-span-9 module-subpanel-grad rounded-xl p-4 flex flex-col justify-between min-h-[340px]">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-xs font-semibold text-white" id="dailyTargetChartSubtitle">Perbandingan Realisasi Selesai Dikerjakan vs Garis Target Harian (November 2026)</span>
+                            <span class="text-xs font-semibold text-slate-200" id="dailyTargetChartSubtitle">Perbandingan Realisasi Selesai Dikerjakan vs Garis Target Harian (November 2026)</span>
                             <div class="flex items-center gap-3 text-[11px] font-medium">
-                                <span class="flex items-center gap-1.5 text-white"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400 border border-sky-200 inline-block"></span> Tercapai (&ge; Target)</span>
-                                <span class="flex items-center gap-1.5 text-sky-200"><span class="w-2.5 h-2.5 rounded-sm bg-blue-700 border border-blue-400 inline-block"></span> Di Bawah Target</span>
-                                <span class="flex items-center gap-1.5 text-sky-100"><span class="w-3 h-0.5 bg-sky-300 inline-block"></span> Target Harian</span>
+                                <span class="flex items-center gap-1.5 text-slate-200"><span class="w-2.5 h-2.5 rounded-sm bg-[#4A78B5] border border-sky-300/70 inline-block"></span> Tercapai (&ge; Target)</span>
+                                <span class="flex items-center gap-1.5 text-slate-400"><span class="w-2.5 h-2.5 rounded-sm bg-[#233754] border border-slate-500 inline-block"></span> Di Bawah Target</span>
+                                <span class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-0.5 bg-sky-300 inline-block"></span> Target Harian</span>
                             </div>
                         </div>
                         <div class="relative flex-1 w-full min-h-[275px]">
@@ -469,33 +463,33 @@
     <!-- ===================================================================== -->
     <!-- SHEET 2: ANALISA PENDING STATUS 2 ONLY (NO KPI STRIP, NO NOTE)        -->
     <!-- ===================================================================== -->
-    <main id="sheetView-pendingPivot" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#12151C]">
+    <main id="sheetView-pendingPivot" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 bg-[#0F141C]">
         <section class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5" id="ppAreaButtonsContainer"></div>
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative min-w-[230px]">
-                    <input type="text" id="ppSearchInput" oninput="renderPendingStatus2Sheet()" placeholder="Cari Pending Status 2..." class="w-full bg-blue-950 text-white placeholder-sky-300 text-xs rounded-xl pl-3 pr-8 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
-                    <button type="button" onclick="document.getElementById('ppSearchInput').value=''; renderPendingStatus2Sheet();" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sky-200 hover:text-white text-xs" title="Hapus pencarian">✕</button>
+                    <input type="text" id="ppSearchInput" oninput="renderPendingStatus2Sheet()" placeholder="Cari Pending Status 2..." class="w-full bg-slate-900 text-slate-100 placeholder-slate-400 text-xs rounded-xl pl-3 pr-8 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
+                    <button type="button" onclick="document.getElementById('ppSearchInput').value=''; renderPendingStatus2Sheet();" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs" title="Hapus pencarian">✕</button>
                 </div>
-                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-blue-950 text-white border border-blue-400 active-pm-badge">(All PM)</span>
-                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-blue-700 text-white border border-sky-300 active-area-badge">(All 15 Area)</span>
+                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-900 text-slate-200 border border-slate-700 active-pm-badge">(All PM)</span>
+                <span class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-[#24344D] text-slate-100 border border-slate-600 active-area-badge">(All 15 Area)</span>
             </div>
         </section>
 
         <section class="glass-card rounded-2xl overflow-hidden">
-            <div class="px-4 sm:px-6 py-3.5 border-b border-blue-400/50 flex flex-wrap items-center justify-between gap-2 module-header-grad">
+            <div class="px-4 sm:px-6 py-3.5 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-2 module-header-grad">
                 <div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-200">Analisa Kendala Pending</span>
-                    <h2 class="text-sm sm:text-base font-bold text-white">ANALISA PENDING STATUS 2 × BISNIS AREA</h2>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Analisa Kendala Pending</span>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-100">ANALISA PENDING STATUS 2 × BISNIS AREA</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="ppPendingTotalBadge" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-blue-900 text-white border border-blue-400">Total: 0 FA</span>
-                    <button type="button" onclick="exportPendingStatus2CSV()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-950 hover:bg-blue-800 text-white border border-blue-400 transition">
+                    <span id="ppPendingTotalBadge" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-slate-800 text-slate-200 border border-slate-600">Total: 0 FA</span>
+                    <button type="button" onclick="exportPendingStatus2CSV()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 transition">
                         Export CSV
                     </button>
                 </div>
             </div>
-            <div class="overflow-x-auto max-h-[540px] bg-blue-950">
+            <div class="overflow-x-auto max-h-[540px] bg-[#121A26]">
                 <table class="w-full text-xs text-left border-collapse tabular-nums" id="tablePivotPendingStatus2"></table>
             </div>
         </section>
@@ -504,47 +498,47 @@
     <!-- ===================================================================== -->
     <!-- SHEET 3: TAMPILAN DATA DETAIL (WITHOUT NOTE COLUMN OR FILTER)         -->
     <!-- ===================================================================== -->
-    <main id="sheetView-explorer" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5 flex-1 bg-[#12151C]">
+    <main id="sheetView-explorer" class="hidden max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5 flex-1 bg-[#0F141C]">
         <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-bold text-white">Tampilan data detail</h2>
+                    <h2 class="text-base font-bold text-slate-100">Tampilan data detail</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="resetExplorerFilters()" class="px-3 py-2 text-xs font-semibold rounded-xl bg-blue-950 hover:bg-blue-800 text-white border border-blue-400 transition">
+                    <button type="button" onclick="resetExplorerFilters()" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 transition">
                         Reset Filter
                     </button>
-                    <button type="button" onclick="exportFilteredExplorerCSV()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-blue-700 text-white border border-sky-300 transition">
+                    <button type="button" onclick="exportFilteredExplorerCSV()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-accent hover:bg-slate-700 text-slate-100 border border-slate-500 transition">
                         Export Hasil Filter CSV
                     </button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                <input type="text" id="expSearchInput" oninput="applyExplorerFilters()" placeholder="Cari FA ID, Nomen, Nama, Alamat..." class="bg-blue-950 text-white placeholder-sky-300 text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
-                <select id="expPmFilter" onchange="onExplorerPmChange(this.value)" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                <input type="text" id="expSearchInput" oninput="applyExplorerFilters()" placeholder="Cari FA ID, Nomen, Nama, Alamat..." class="bg-slate-900 text-slate-100 placeholder-slate-400 text-xs rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
+                <select id="expPmFilter" onchange="onExplorerPmChange(this.value)" class="bg-slate-900 text-slate-100 text-xs rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                     <option value="ALL">PM AREA (All PM)</option>
                     <option value="Aripin">PM Aripin</option>
                     <option value="Acim">PM Acim</option>
                     <option value="Yaskur">PM Yaskur</option>
                     <option value="Ramdhani">PM Ramdhani</option>
                 </select>
-                <select id="expAreaFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                <select id="expAreaFilter" onchange="applyExplorerFilters()" class="bg-slate-900 text-slate-100 text-xs rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                     <option value="ALL">AREA BUSINESS (Semua)</option>
                 </select>
-                <select id="expFaStatusFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                <select id="expFaStatusFilter" onchange="applyExplorerFilters()" class="bg-slate-900 text-slate-100 text-xs rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                     <option value="ALL">FA STATUS 2 (Semua)</option>
                 </select>
-                <select id="expStatusFilter" onchange="applyExplorerFilters()" class="bg-blue-950 text-white text-xs rounded-xl px-3 py-2 border border-blue-400 focus:outline-none focus:border-sky-300">
+                <select id="expStatusFilter" onchange="applyExplorerFilters()" class="bg-slate-900 text-slate-100 text-xs rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                     <option value="ALL">PENDING STATUS 2 (Semua)</option>
                 </select>
             </div>
         </section>
 
         <section class="glass-card rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto max-h-[600px] bg-blue-950">
+            <div class="overflow-x-auto max-h-[600px] bg-[#121A26]">
                 <table class="w-full text-xs text-left border-collapse tabular-nums">
-                    <thead class="sticky top-0 z-10 bg-blue-900 border-b border-blue-500 text-[11px] uppercase text-sky-100">
+                    <thead class="sticky top-0 z-10 bg-[#182336] border-b border-slate-700 text-[11px] uppercase text-slate-300">
                         <tr>
                             <th class="px-3.5 py-3 font-semibold">FA ID</th>
                             <th class="px-3.5 py-3 font-semibold">NOMEN</th>
@@ -562,30 +556,30 @@
                             <th class="px-3.5 py-3 font-semibold">PENDING STATUS 2</th>
                         </tr>
                     </thead>
-                    <tbody id="explorerTableBody" class="divide-y divide-blue-800/70"></tbody>
+                    <tbody id="explorerTableBody" class="divide-y divide-slate-800/80"></tbody>
                 </table>
             </div>
-            <div class="px-4 py-3 bg-blue-900 border-t border-blue-500 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span id="explorerPaginationInfo" class="text-sky-100">Menampilkan 0 - 0 dari 0 baris</span>
+            <div class="px-4 py-3 bg-[#182336] border-t border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span id="explorerPaginationInfo" class="text-slate-300">Menampilkan 0 - 0 dari 0 baris</span>
                 <div class="flex items-center gap-2">
-                    <select onchange="changeExplorerPageSize(parseInt(this.value, 10))" class="bg-blue-950 text-white text-xs rounded-lg px-2 py-1 border border-blue-400">
+                    <select onchange="changeExplorerPageSize(parseInt(this.value, 10))" class="bg-slate-900 text-slate-100 text-xs rounded-lg px-2 py-1 border border-slate-600">
                         <option value="25" selected>25 / hal</option>
                         <option value="50">50 / hal</option>
                         <option value="100">100 / hal</option>
                     </select>
-                    <button id="btnExpFirst" type="button" onclick="goExplorerPage(1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&laquo;</button>
-                    <button id="btnExpPrev" type="button" onclick="goExplorerPage(explorerState.page - 1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&lsaquo;</button>
-                    <span id="expPageIndicator" class="font-mono text-white px-1">Hal 1 / 1</span>
-                    <button id="btnExpNext" type="button" onclick="goExplorerPage(explorerState.page + 1)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&rsaquo;</button>
-                    <button id="btnExpLast" type="button" onclick="goExplorerPage(999999)" class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-400 text-white hover:bg-blue-800 disabled:opacity-40">&raquo;</button>
+                    <button id="btnExpFirst" type="button" onclick="goExplorerPage(1)" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-slate-200 hover:bg-slate-800 disabled:opacity-40">&laquo;</button>
+                    <button id="btnExpPrev" type="button" onclick="goExplorerPage(explorerState.page - 1)" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-slate-200 hover:bg-slate-800 disabled:opacity-40">&lsaquo;</button>
+                    <span id="expPageIndicator" class="font-mono text-slate-200 px-1">Hal 1 / 1</span>
+                    <button id="btnExpNext" type="button" onclick="goExplorerPage(explorerState.page + 1)" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-slate-200 hover:bg-slate-800 disabled:opacity-40">&rsaquo;</button>
+                    <button id="btnExpLast" type="button" onclick="goExplorerPage(999999)" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-slate-200 hover:bg-slate-800 disabled:opacity-40">&raquo;</button>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-[#161A23] mt-10">
-        <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center text-xs text-slate-300 font-medium">
+    <footer class="border-t border-slate-800/90 bg-[#131923] mt-10">
+        <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center text-xs text-slate-400 font-medium">
             <span>create by : @Eko_Puji_Saputro</span>
         </div>
     </footer>
@@ -834,10 +828,10 @@
             if (!container) return;
             const toast = document.createElement('div');
             const colorCls = type === 'error'
-                ? 'bg-rose-950 border-rose-400 text-rose-100'
+                ? 'bg-rose-950/95 border-rose-700 text-rose-200'
                 : type === 'success'
-                ? 'bg-blue-900 border-sky-300 text-white'
-                : 'bg-blue-950 border-blue-400 text-sky-100';
+                ? 'bg-slate-800 border-sky-500/60 text-slate-100'
+                : 'bg-slate-900 border-slate-700 text-slate-200';
 
             toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-medium shadow-lg transition-all duration-300 ${colorCls}`;
             toast.textContent = message;
@@ -872,9 +866,9 @@
             Object.entries(tabs).forEach(([k, btn]) => {
                 if (!btn) return;
                 if (k === sheetKey) {
-                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-500 bg-blue-800 text-white flex items-center gap-2 whitespace-nowrap';
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-slate-700 bg-[#1B2638] text-slate-100 flex items-center gap-2 whitespace-nowrap';
                 } else {
-                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-blue-700 bg-blue-950 text-sky-100 hover:bg-blue-800 hover:text-white flex items-center gap-2 whitespace-nowrap transition';
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-t border-x border-slate-800 bg-[#131A26] text-slate-400 hover:bg-[#182232] hover:text-slate-200 flex items-center gap-2 whitespace-nowrap transition';
                 }
             });
 
@@ -900,8 +894,8 @@
 
         function buildGmapButton(row) {
             const url = buildGoogleMapsUrl(row);
-            if (!url) return '<span class="text-blue-400/60">-</span>';
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-0.5 rounded bg-blue-800 hover:bg-blue-700 text-sky-100 hover:text-white border border-blue-400 text-[10px] font-semibold transition">Maps</a>`;
+            if (!url) return '<span class="text-slate-600">-</span>';
+            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 hover:text-white border border-slate-600 text-[10px] font-semibold transition">Maps</a>`;
         }
 
         function upsertChart(key, canvasId, config) {
@@ -919,26 +913,26 @@
             if (!container) return;
 
             const allCls = state.selectedPm === 'ALL'
-                ? 'bg-blue-600 text-white font-bold border-sky-200'
-                : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500 font-medium';
+                ? 'bg-[#2C456B] text-white font-bold border-sky-400/60'
+                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700 font-medium';
 
             const pmBtns = PM_LIST.map(pm => {
                 const active = state.selectedPm === pm;
                 const count = (PM_AREA_MAPPING[pm] || []).length;
                 const cls = active
-                    ? 'bg-blue-600 text-white font-bold border-sky-200'
-                    : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500 font-medium';
+                    ? 'bg-[#2C456B] text-white font-bold border-sky-400/60'
+                    : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700 font-medium';
                 const safePm = pm.replace(/'/g, "\\'");
                 return `<button type="button" onclick="setSelectedPm('${safePm}')" class="px-3.5 py-1.5 rounded-xl text-xs border transition inline-flex items-center gap-1.5 ${cls}">
                     <span>PM ${pm}</span>
-                    <span class="text-[10px] font-mono text-sky-200">(${count})</span>
+                    <span class="text-[10px] font-mono text-slate-400">(${count})</span>
                 </button>`;
             }).join('');
 
             container.innerHTML = `
                 <button type="button" onclick="setSelectedPm('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs border transition inline-flex items-center gap-1.5 ${allCls}">
                     <span>(All PM)</span>
-                    <span class="text-[10px] font-mono text-sky-200">(15)</span>
+                    <span class="text-[10px] font-mono text-slate-400">(15)</span>
                 </button>
                 ${pmBtns}
             `;
@@ -1006,11 +1000,11 @@
             const buildAreaButtons = (isTargetBar = false) => {
                 const allBtnCls = isTargetBar
                     ? (state.dailyTargetArea === 'ALL'
-                        ? 'bg-blue-600 text-white font-bold border-sky-200'
-                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500')
+                        ? 'bg-[#2C456B] text-white font-bold border-sky-400/60'
+                        : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700')
                     : (isAllActive
-                        ? 'bg-blue-600 text-white font-semibold border-sky-200'
-                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500');
+                        ? 'bg-[#2C456B] text-white font-semibold border-sky-400/60'
+                        : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700');
 
                 const allTargetSum = pmAreas.reduce((s, a) => s + getDailyTargetForArea(a), 0);
                 const allBtnHtml = isTargetBar
@@ -1022,14 +1016,14 @@
                     if (isTargetBar) {
                         const active = state.dailyTargetArea === area;
                         const cls = active
-                            ? 'bg-blue-600 text-white font-bold border-sky-200'
-                            : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500';
+                            ? 'bg-[#2C456B] text-white font-bold border-sky-400/60'
+                            : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700';
                         return `<button type="button" onclick="setDailyTargetArea('${safeArea}')" class="px-2.5 py-1.5 rounded-xl text-xs border transition ${cls}">${area} (${getDailyTargetForArea(area)})</button>`;
                     }
                     const active = !isAllActive && state.selectedAreas.includes(area);
                     const cls = active
-                        ? 'bg-blue-600 text-white font-semibold border-sky-200'
-                        : 'bg-blue-950 hover:bg-blue-800 text-sky-100 border-blue-500';
+                        ? 'bg-[#2C456B] text-white font-semibold border-sky-400/60'
+                        : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700';
                     return `<button type="button" onclick="toggleAreaSelection('${safeArea}')" class="px-2.5 py-1.5 rounded-xl text-xs border transition ${cls}">${area}</button>`;
                 }).join('');
 
@@ -1075,20 +1069,20 @@
                 const r = periodObj[area] || { canceled: 0, pending: 0, selesai: 0 };
                 const rowTotal = (r.canceled || 0) + (r.pending || 0) + (r.selesai || 0);
                 if (isOverall) {
-                    rowsHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover bg-blue-950">
-                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${area}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(r.canceled)}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(r.selesai)}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(r.pending)}</td>
-                        <td class="px-3.5 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(rowTotal)}</td>
+                    rowsHtml += `<tr class="border-b border-slate-800/80 hover:bg-cardHover bg-[#121A26]">
+                        <td class="px-3.5 py-2 font-medium text-slate-100 whitespace-nowrap">${area}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-rose-300/90">${fmt(r.canceled)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-sky-300/90">${fmt(r.selesai)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-amber-200/80">${fmt(r.pending)}</td>
+                        <td class="px-3.5 py-2 text-right font-mono font-bold text-slate-100 bg-[#172233]">${fmt(rowTotal)}</td>
                     </tr>`;
                 } else {
-                    rowsHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover bg-blue-950">
-                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${area}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(r.canceled)}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(r.pending)}</td>
-                        <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(r.selesai)}</td>
-                        <td class="px-3.5 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(rowTotal)}</td>
+                    rowsHtml += `<tr class="border-b border-slate-800/80 hover:bg-cardHover bg-[#121A26]">
+                        <td class="px-3.5 py-2 font-medium text-slate-100 whitespace-nowrap">${area}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-rose-300/90">${fmt(r.canceled)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-amber-200/80">${fmt(r.pending)}</td>
+                        <td class="px-2.5 py-2 text-right font-mono text-sky-300/90">${fmt(r.selesai)}</td>
+                        <td class="px-3.5 py-2 text-right font-mono font-bold text-slate-100 bg-[#172233]">${fmt(rowTotal)}</td>
                     </tr>`;
                 }
             });
@@ -1098,36 +1092,36 @@
             const pctS = tot.total ? ((tot.selesai / tot.total) * 100).toFixed(1).replace('.', ',') : '0,0';
             const pctP = tot.total ? ((tot.pending / tot.total) * 100).toFixed(1).replace('.', ',') : '0,0';
 
-            const thead = `<tr class="bg-blue-900 text-[11px] uppercase tracking-wider text-sky-200 border-b border-blue-600">
+            const thead = `<tr class="bg-[#182336] text-[11px] uppercase tracking-wider text-slate-300 border-b border-slate-700">
                 <th class="px-3.5 py-2.5 font-semibold">Bisnis Area</th>
                 <th class="px-2.5 py-2.5 text-right font-semibold">Canceled</th>
                 ${isOverall
                     ? '<th class="px-2.5 py-2.5 text-right font-semibold">Selesai Dikerjakan</th><th class="px-2.5 py-2.5 text-right font-semibold">Pending</th>'
                     : '<th class="px-2.5 py-2.5 text-right font-semibold">Pending</th><th class="px-2.5 py-2.5 text-right font-semibold">Selesai Dikerjakan</th>'
                 }
-                <th class="px-3.5 py-2.5 text-right font-semibold text-white">Grand Total</th>
+                <th class="px-3.5 py-2.5 text-right font-semibold text-slate-100">Grand Total</th>
             </tr>`;
 
             const tfoot = isOverall
-                ? `<tr class="bg-blue-900 font-bold text-white border-t border-blue-500">
+                ? `<tr class="bg-[#182336] font-bold text-slate-100 border-t border-slate-700">
                     <td class="px-3.5 py-2">Grand Total</td>
                     <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(tot.canceled)}</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(tot.selesai)}</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(tot.pending)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-300">${fmt(tot.selesai)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-amber-200">${fmt(tot.pending)}</td>
                     <td class="px-3.5 py-2 text-right font-mono text-white">${fmt(tot.total)}</td>
                 </tr>
-                <tr class="bg-blue-800 font-semibold text-xs border-t border-blue-600">
-                    <td class="px-3.5 py-2 text-sky-100">Prosentase</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-rose-200">${pctC}%</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-sky-100">${pctS}%</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-blue-100">${pctP}%</td>
-                    <td class="px-3.5 py-2 text-right font-mono text-white">100%</td>
+                <tr class="bg-[#1E2B42] font-semibold text-xs border-t border-slate-700/80">
+                    <td class="px-3.5 py-2 text-slate-300">Prosentase</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-rose-200/90">${pctC}%</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-200">${pctS}%</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-amber-100/90">${pctP}%</td>
+                    <td class="px-3.5 py-2 text-right font-mono text-slate-100">100%</td>
                 </tr>`
-                : `<tr class="bg-blue-900 font-bold text-white border-t border-blue-500">
+                : `<tr class="bg-[#182336] font-bold text-slate-100 border-t border-slate-700">
                     <td class="px-3.5 py-2">Grand Total</td>
                     <td class="px-2.5 py-2 text-right font-mono text-rose-300">${fmt(tot.canceled)}</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-blue-200">${fmt(tot.pending)}</td>
-                    <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(tot.selesai)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-amber-200">${fmt(tot.pending)}</td>
+                    <td class="px-2.5 py-2 text-right font-mono text-sky-300">${fmt(tot.selesai)}</td>
                     <td class="px-3.5 py-2 text-right font-mono text-white">${fmt(tot.total)}</td>
                 </tr>`;
 
@@ -1155,13 +1149,6 @@
             const y26 = sumPeriodForAreas(appData.year2026, areas);
             const dailyRate = areas.reduce((s, a) => s + getDailyTargetForArea(a), 0);
 
-            const badgeEl = document.getElementById('datasetSourceBadge');
-            if (badgeEl) {
-                badgeEl.textContent = appData.isCustom
-                    ? `Google Sheets Live (${fmt(appData.totalRows)} FA)`
-                    : `Menunggu Sync GSheet (0 FA)`;
-            }
-
             const expBadgeEl = document.getElementById('explorerRowBadge');
             if (expBadgeEl) {
                 expBadgeEl.textContent = `${fmt(appData.rawRows.length)}`;
@@ -1172,31 +1159,31 @@
                 const cancelPct = all.total > 0 ? ((all.canceled / all.total) * 100).toFixed(1).replace('.', ',') : '0,0';
                 kpiEl.innerHTML = `
                     <div class="glass-card rounded-2xl p-4">
-                        <p class="text-xs text-sky-200 font-medium">Total FA Diterima (All)</p>
-                        <p class="text-xl sm:text-2xl font-bold text-white font-mono tabular-nums mt-1">${fmt(all.total)}</p>
-                        <p class="text-[11px] text-sky-100 mt-1">${getSelectedPmLabel()} • ${getActiveAreaLabel()}</p>
+                        <p class="text-xs text-slate-400 font-medium">Total FA Diterima (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-slate-100 font-mono tabular-nums mt-1">${fmt(all.total)}</p>
+                        <p class="text-[11px] text-slate-400 mt-1">${getSelectedPmLabel()} • ${getActiveAreaLabel()}</p>
                     </div>
                     <div class="glass-card rounded-2xl p-4">
-                        <p class="text-xs text-sky-200 font-medium">Selesai Dikerjakan (All)</p>
-                        <p class="text-xl sm:text-2xl font-bold text-sky-200 font-mono tabular-nums mt-1">${fmt(all.selesai)}</p>
-                        <p class="text-[11px] text-sky-100 mt-1">Tahun 2026: ${fmt(y26.selesai)} FA</p>
+                        <p class="text-xs text-slate-400 font-medium">Selesai Dikerjakan (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-sky-300 font-mono tabular-nums mt-1">${fmt(all.selesai)}</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Tahun 2026: ${fmt(y26.selesai)} FA</p>
                     </div>
                     <div class="glass-card rounded-2xl p-4">
-                        <p class="text-xs text-sky-200 font-medium">Pending Status (All)</p>
-                        <p class="text-xl sm:text-2xl font-bold text-white font-mono tabular-nums mt-1">${fmt(all.pending)}</p>
-                        <p class="text-[11px] text-sky-200 mt-1">Tahun 2026: ${fmt(y26.pending)} FA</p>
+                        <p class="text-xs text-slate-400 font-medium">Pending Status (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-amber-200 font-mono tabular-nums mt-1">${fmt(all.pending)}</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Tahun 2026: ${fmt(y26.pending)} FA</p>
                     </div>
                     <div class="glass-card rounded-2xl p-4">
-                        <p class="text-xs text-sky-200 font-medium">Canceled (All)</p>
-                        <p class="text-xl sm:text-2xl font-bold text-rose-300 font-mono tabular-nums mt-1">${fmt(all.canceled)} <span class="text-xs font-mono font-semibold text-rose-200">(${cancelPct}%)</span></p>
-                        <p class="text-[11px] text-sky-100 mt-1">Tahun 2026: ${fmt(y26.canceled)} FA • Target: ${fmt(dailyRate)}/hr</p>
+                        <p class="text-xs text-slate-400 font-medium">Canceled (All)</p>
+                        <p class="text-xl sm:text-2xl font-bold text-rose-300 font-mono tabular-nums mt-1">${fmt(all.canceled)} <span class="text-xs font-mono font-semibold text-rose-300/80">(${cancelPct}%)</span></p>
+                        <p class="text-[11px] text-slate-400 mt-1">Tahun 2026: ${fmt(y26.canceled)} FA • Target: ${fmt(dailyRate)}/hr</p>
                     </div>
                 `;
             }
         }
 
         // =========================================================================
-        // 6. DAILY MATRIX (1 - 31) & SAME-DAY COMPLETION INSPECTION MODAL
+        // 6. DAILY MATRIX (1 - 31)
         // =========================================================================
         function setMatrixMetric(metric) {
             state.matrixMetric = metric;
@@ -1206,8 +1193,8 @@
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 btn.className = keys[i] === metric
-                    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-white border border-sky-300'
-                    : 'px-3 py-1.5 text-xs font-medium rounded-lg transition text-sky-100 hover:text-white hover:bg-blue-800';
+                    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-gradient-accent text-slate-100 border border-slate-500'
+                    : 'px-3 py-1.5 text-xs font-medium rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800';
             });
             renderDailyMatrixSection();
         }
@@ -1239,7 +1226,7 @@
 
             let headerCols = '';
             for (let d = 1; d <= 31; d++) {
-                headerCols += `<th class="px-1.5 py-2 text-center font-semibold text-sky-200 border-l border-blue-800 min-w-[34px]">${d}</th>`;
+                headerCols += `<th class="px-1.5 py-2 text-center font-semibold text-slate-300 border-l border-slate-800 min-w-[34px]">${d}</th>`;
             }
 
             let bodyHtml = '';
@@ -1255,32 +1242,29 @@
                 arr.forEach((val, dayIdx) => {
                     const dayNum = dayIdx + 1;
                     rowSum += val;
-                    let cellBg = 'bg-blue-950';
-                    let textCol = 'text-blue-400/60';
+                    let cellBg = 'bg-[#121A26]';
+                    let textCol = 'text-slate-600';
 
                     if (val > 0) {
                         const ratio = maxCellVal > 0 ? val / maxCellVal : 0;
                         if (ratio >= 0.72) {
-                            cellBg = 'bg-blue-500';
+                            cellBg = 'bg-[#365A8C]';
                             textCol = 'text-white font-bold';
                         } else if (ratio >= 0.38) {
-                            cellBg = 'bg-blue-700';
-                            textCol = 'text-white font-semibold';
+                            cellBg = 'bg-[#274063]';
+                            textCol = 'text-slate-100 font-semibold';
                         } else {
-                            cellBg = 'bg-blue-800';
-                            textCol = 'text-sky-100 font-medium';
+                            cellBg = 'bg-[#1B2B42]';
+                            textCol = 'text-slate-200 font-medium';
                         }
                     }
 
                     if (interactiveSameDay && val > 0) {
                         const sdVal = (sameDayMatrix && sameDayMatrix[area]) ? (sameDayMatrix[area][dayIdx] || 0) : 0;
                         rowSameDay += sdVal;
-                        const safeArea = area.replace(/'/g, "\\'");
-                        cellsHtml += `<td class="px-1 py-1.5 text-center border-l border-blue-800 ${cellBg}">
-                            <button type="button" onclick="inspectSameDayWork('${safeArea}', ${monthNum}, ${dayNum}, ${val}, ${sdVal})" title="Klik untuk cek FA diterima hari yang sama (${sdVal} FA)" class="w-full px-1 py-0.5 rounded hover:bg-blue-400 hover:text-blue-950 transition cursor-pointer ${textCol}">${val}</button>
-                        </td>`;
+                        cellsHtml += `<td class="px-1 py-1.5 text-center border-l border-slate-800 ${cellBg} ${textCol}">${val}</td>`;
                     } else {
-                        cellsHtml += `<td class="px-1 py-2 text-center border-l border-blue-800 ${cellBg} ${textCol}">${val === 0 ? '-' : val}</td>`;
+                        cellsHtml += `<td class="px-1 py-2 text-center border-l border-slate-800 ${cellBg} ${textCol}">${val === 0 ? '-' : val}</td>`;
                     }
                 });
 
@@ -1288,60 +1272,50 @@
                 grandSameDayAll += rowSameDay;
 
                 const areaSummaryCell = interactiveSameDay
-                    ? `<div class="font-bold text-white">${fmt(rowSum)}</div><div class="text-[10px] text-sky-200 font-normal">Hari sama: ${fmt(rowSameDay)}</div>`
+                    ? `<div class="font-bold text-slate-100">${fmt(rowSum)}</div><div class="text-[10px] text-slate-400 font-normal">Hari sama: ${fmt(rowSameDay)}</div>`
                     : `${fmt(rowSum)}`;
 
-                bodyHtml += `<tr class="border-b border-blue-800/80 hover:bg-cardHover transition-colors bg-blue-950">
-                    <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-xs text-white whitespace-nowrap border-r border-blue-700">${area}</td>
+                bodyHtml += `<tr class="border-b border-slate-800/80 hover:bg-cardHover transition-colors bg-[#121A26]">
+                    <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-xs text-slate-100 whitespace-nowrap border-r border-slate-700">${area}</td>
                     ${cellsHtml}
-                    <td class="sticky-col-right px-3 py-2 text-right font-bold text-white border-l border-blue-700">${areaSummaryCell}</td>
+                    <td class="sticky-col-right px-3 py-2 text-right font-bold text-slate-100 border-l border-slate-700">${areaSummaryCell}</td>
                 </tr>`;
             });
 
             let footerCols = '';
-            colTotals.forEach((sum, idx) => {
-                if (interactiveSameDay && sum > 0) {
-                    const sdSum = sameDayColTotals[idx] || 0;
-                    const dayNum = idx + 1;
-                    const targetScope = visibleAreas.length === 1 ? visibleAreas[0].replace(/'/g, "\\'") : 'ALL';
-                    const scopeLbl = getActiveAreaLabel();
-                    footerCols += `<td class="px-1 py-2 text-center font-bold text-white border-l border-blue-700">
-                        <button type="button" onclick="inspectSameDayWork('${targetScope}', ${monthNum}, ${dayNum}, ${sum}, ${sdSum})" title="Rekap ${scopeLbl} tanggal ${dayNum} (${sdSum} FA diterima hari sama)" class="w-full px-1 py-0.5 rounded hover:bg-blue-600 transition cursor-pointer">${sum}</button>
-                    </td>`;
-                } else {
-                    footerCols += `<td class="px-1 py-2.5 text-center font-bold text-white border-l border-blue-700">${sum}</td>`;
-                }
+            colTotals.forEach((sum) => {
+                footerCols += `<td class="px-1 py-2.5 text-center font-bold text-slate-100 border-l border-slate-700">${sum}</td>`;
             });
 
             const badgeCls = tone === 'soft'
-                ? 'bg-blue-700 text-white border-sky-300'
-                : 'bg-blue-900 text-sky-100 border-blue-400';
+                ? 'bg-[#24344D] text-slate-100 border-slate-500'
+                : 'bg-slate-800 text-slate-200 border-slate-600';
 
             const grandFooterCell = interactiveSameDay
-                ? `<div class="font-bold text-white">${fmt(grandTotalAll)}</div><div class="text-[10px] text-sky-200 font-normal">Hari sama: ${fmt(grandSameDayAll)}</div>`
+                ? `<div class="font-bold text-slate-100">${fmt(grandTotalAll)}</div><div class="text-[10px] text-slate-400 font-normal">Hari sama: ${fmt(grandSameDayAll)}</div>`
                 : `${fmt(grandTotalAll)}`;
 
             return `
-                <div class="bg-blue-950">
-                    <div class="px-4 sm:px-6 py-2.5 bg-blue-900 border-b border-blue-700 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold tracking-wide text-white">${titleBanner}</span>
+                <div class="bg-[#121A26]">
+                    <div class="px-4 sm:px-6 py-2.5 bg-[#182336] border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold tracking-wide text-slate-100">${titleBanner}</span>
                         <span class="px-2 py-0.5 text-[11px] font-mono rounded-md border ${badgeCls}">Total: ${fmt(grandTotalAll)} FA</span>
                     </div>
-                    <div class="overflow-x-auto relative bg-blue-950">
+                    <div class="overflow-x-auto relative bg-[#121A26]">
                         <table class="w-full text-[11px] font-mono border-collapse tabular-nums">
                             <thead>
-                                <tr class="bg-blue-900 text-[11px] border-b border-blue-700">
-                                    <th class="sticky-col-left px-3.5 py-2 text-left font-sans font-semibold text-white border-r border-blue-700 min-w-[175px]">Bisnis Area</th>
+                                <tr class="bg-[#182336] text-[11px] border-b border-slate-700">
+                                    <th class="sticky-col-left px-3.5 py-2 text-left font-sans font-semibold text-slate-100 border-r border-slate-700 min-w-[175px]">Bisnis Area</th>
                                     ${headerCols}
-                                    <th class="sticky-col-right px-3 py-2 text-right font-sans font-semibold text-white border-l border-blue-700 min-w-[96px]">Grand Total</th>
+                                    <th class="sticky-col-right px-3 py-2 text-right font-sans font-semibold text-slate-100 border-l border-slate-700 min-w-[96px]">Grand Total</th>
                                 </tr>
                             </thead>
                             <tbody>${bodyHtml}</tbody>
                             <tfoot>
-                                <tr class="bg-blue-900 border-t border-blue-600">
-                                    <td class="sticky-col-left px-3.5 py-2.5 font-sans font-bold text-xs text-white border-r border-blue-700">Grand Total</td>
+                                <tr class="bg-[#182336] border-t border-slate-700">
+                                    <td class="sticky-col-left px-3.5 py-2.5 font-sans font-bold text-xs text-slate-100 border-r border-slate-700">Grand Total</td>
                                     ${footerCols}
-                                    <td class="sticky-col-right px-3 py-2.5 text-right font-bold text-white border-l border-blue-700">${grandFooterCell}</td>
+                                    <td class="sticky-col-right px-3 py-2.5 text-right font-bold text-slate-100 border-l border-slate-700">${grandFooterCell}</td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -1406,14 +1380,14 @@
 
         function createSoftBlueLineConfig(labels, values) {
             const canvas = document.getElementById('chartDaily');
-            let strongBlueFill = 'rgba(37, 99, 235, 0.52)';
+            let mutedBlueFill = 'rgba(75, 114, 166, 0.28)';
             if (canvas && canvas.getContext) {
                 const ctx = canvas.getContext('2d');
                 const grad = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 240);
-                grad.addColorStop(0, 'rgba(59, 130, 246, 0.62)');
-                grad.addColorStop(0.55, 'rgba(37, 99, 235, 0.38)');
-                grad.addColorStop(1, 'rgba(29, 78, 216, 0.14)');
-                strongBlueFill = grad;
+                grad.addColorStop(0, 'rgba(91, 133, 189, 0.36)');
+                grad.addColorStop(0.55, 'rgba(59, 99, 150, 0.20)');
+                grad.addColorStop(1, 'rgba(30, 48, 74, 0.05)');
+                mutedBlueFill = grad;
             }
 
             return {
@@ -1423,16 +1397,16 @@
                     datasets: [{
                         label: 'Selesai Dikerjakan',
                         data: values,
-                        borderColor: '#93C5FD',
-                        backgroundColor: strongBlueFill,
-                        borderWidth: 2.5,
+                        borderColor: '#7AA2D6',
+                        backgroundColor: mutedBlueFill,
+                        borderWidth: 2.2,
                         tension: 0.32,
                         fill: true,
-                        pointRadius: 3.5,
+                        pointRadius: 3.2,
                         pointHoverRadius: 5,
-                        pointBackgroundColor: '#3B82F6',
-                        pointBorderColor: '#FFFFFF',
-                        pointBorderWidth: 1.5
+                        pointBackgroundColor: '#5B85BD',
+                        pointBorderColor: '#E2E8F0',
+                        pointBorderWidth: 1.2
                     }]
                 },
                 options: {
@@ -1442,22 +1416,22 @@
                         legend: { display: false },
                         datalabels: { display: false },
                         tooltip: {
-                            backgroundColor: '#172554',
-                            titleColor: '#FFFFFF',
-                            bodyColor: '#DBEAFE',
-                            borderColor: '#60A5FA',
+                            backgroundColor: '#131C2B',
+                            titleColor: '#F1F5F9',
+                            bodyColor: '#CBD5E1',
+                            borderColor: '#334E73',
                             borderWidth: 1
                         }
                     },
                     scales: {
                         x: {
-                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
-                            grid: { color: 'rgba(96, 165, 250, 0.25)' }
+                            ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
                         },
                         y: {
                             beginAtZero: true,
-                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
-                            grid: { color: 'rgba(96, 165, 250, 0.25)' }
+                            ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
                         }
                     }
                 }
@@ -1482,16 +1456,16 @@
             const tbl = document.getElementById('tableProgressMonthly');
             if (tbl) {
                 tbl.innerHTML = `
-                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                    <thead class="sticky top-0 bg-[#182336] border-b border-slate-700 text-[11px] uppercase text-slate-300">
                         <tr><th class="px-3 py-2 text-left">Bulan</th><th class="px-3 py-2 text-right">Selesai</th></tr>
                     </thead>
-                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                    <tbody class="divide-y divide-slate-800/80 bg-[#121A26]">
                         ${labels.map((lbl, i) => `<tr class="hover:bg-cardHover">
-                            <td class="px-3 py-1.5 text-white">${lbl}</td>
-                            <td class="px-3 py-1.5 text-right font-mono text-sky-200 font-semibold">${fmt(vals[i])}</td>
+                            <td class="px-3 py-1.5 text-slate-200">${lbl}</td>
+                            <td class="px-3 py-1.5 text-right font-mono text-sky-300/90 font-semibold">${fmt(vals[i])}</td>
                         </tr>`).join('')}
                     </tbody>
-                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                    <tfoot class="sticky bottom-0 bg-[#182336] border-t border-slate-700 font-bold text-slate-100">
                         <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(total)}</td></tr>
                     </tfoot>
                 `;
@@ -1504,14 +1478,14 @@
                     datasets: [{
                         label: 'Selesai Dikerjakan',
                         data: vals,
-                        borderColor: '#93C5FD',
-                        backgroundColor: 'rgba(59, 130, 246, 0.45)',
-                        borderWidth: 2.5,
+                        borderColor: '#7AA2D6',
+                        backgroundColor: 'rgba(91, 133, 189, 0.25)',
+                        borderWidth: 2.2,
                         tension: 0.3,
                         fill: true,
-                        pointRadius: 3.5,
-                        pointBackgroundColor: '#3B82F6',
-                        pointBorderColor: '#FFFFFF'
+                        pointRadius: 3.2,
+                        pointBackgroundColor: '#5B85BD',
+                        pointBorderColor: '#E2E8F0'
                     }]
                 },
                 options: {
@@ -1519,8 +1493,8 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false }, datalabels: { display: false } },
                     scales: {
-                        x: { ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } },
-                        y: { beginAtZero: true, ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } }
+                        x: { ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                        y: { beginAtZero: true, ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(148,163,184,0.12)' } }
                     }
                 }
             });
@@ -1539,16 +1513,16 @@
             const tbl = document.getElementById('tableProgressWeekly');
             if (tbl) {
                 tbl.innerHTML = `
-                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                    <thead class="sticky top-0 bg-[#182336] border-b border-slate-700 text-[11px] uppercase text-slate-300">
                         <tr><th class="px-3 py-2 text-left">Interval Mingguan</th><th class="px-3 py-2 text-right">Selesai</th></tr>
                     </thead>
-                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                    <tbody class="divide-y divide-slate-800/80 bg-[#121A26]">
                         ${labels.map((lbl, i) => `<tr class="hover:bg-cardHover">
-                            <td class="px-3 py-1.5 text-white">${lbl}</td>
-                            <td class="px-3 py-1.5 text-right font-mono text-sky-200 font-semibold">${fmt(vals[i])}</td>
+                            <td class="px-3 py-1.5 text-slate-200">${lbl}</td>
+                            <td class="px-3 py-1.5 text-right font-mono text-sky-300/90 font-semibold">${fmt(vals[i])}</td>
                         </tr>`).join('')}
                     </tbody>
-                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                    <tfoot class="sticky bottom-0 bg-[#182336] border-t border-slate-700 font-bold text-slate-100">
                         <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(total)}</td></tr>
                     </tfoot>
                 `;
@@ -1561,14 +1535,14 @@
                     datasets: [{
                         label: 'Selesai Dikerjakan',
                         data: vals,
-                        borderColor: '#93C5FD',
-                        backgroundColor: 'rgba(59, 130, 246, 0.45)',
-                        borderWidth: 2.5,
+                        borderColor: '#7AA2D6',
+                        backgroundColor: 'rgba(91, 133, 189, 0.25)',
+                        borderWidth: 2.2,
                         tension: 0.3,
                         fill: true,
-                        pointRadius: 3.5,
-                        pointBackgroundColor: '#3B82F6',
-                        pointBorderColor: '#FFFFFF'
+                        pointRadius: 3.2,
+                        pointBackgroundColor: '#5B85BD',
+                        pointBorderColor: '#E2E8F0'
                     }]
                 },
                 options: {
@@ -1576,8 +1550,8 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false }, datalabels: { display: false } },
                     scales: {
-                        x: { ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } },
-                        y: { beginAtZero: true, ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(96,165,250,0.25)' } }
+                        x: { ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                        y: { beginAtZero: true, ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } }, grid: { color: 'rgba(148,163,184,0.12)' } }
                     }
                 }
             });
@@ -1601,16 +1575,16 @@
             const tbl = document.getElementById('tableProgressDaily');
             if (tbl) {
                 tbl.innerHTML = `
-                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[11px] uppercase text-sky-200">
+                    <thead class="sticky top-0 bg-[#182336] border-b border-slate-700 text-[11px] uppercase text-slate-300">
                         <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-right">Selesai</th></tr>
                     </thead>
-                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                    <tbody class="divide-y divide-slate-800/80 bg-[#121A26]">
                         ${dayVals.map((v, idx) => `<tr class="hover:bg-cardHover">
-                            <td class="px-3 py-1 text-sky-100 font-mono">${idx + 1}</td>
-                            <td class="px-3 py-1 text-right font-mono ${v > 0 ? 'text-white font-semibold' : 'text-blue-400/60'}">${fmt(v)}</td>
+                            <td class="px-3 py-1 text-slate-300 font-mono">${idx + 1}</td>
+                            <td class="px-3 py-1 text-right font-mono ${v > 0 ? 'text-slate-100 font-semibold' : 'text-slate-600'}">${fmt(v)}</td>
                         </tr>`).join('')}
                     </tbody>
-                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                    <tfoot class="sticky bottom-0 bg-[#182336] border-t border-slate-700 font-bold text-slate-100">
                         <tr><td class="px-3 py-2">Grand Total</td><td class="px-3 py-2 text-right font-mono text-white">${fmt(grandTotal)}</td></tr>
                     </tfoot>
                 `;
@@ -1656,20 +1630,20 @@
             if (kpiStrip) {
                 kpiStrip.innerHTML = `
                     <div class="module-subpanel-grad rounded-xl p-3">
-                        <div class="text-[11px] text-sky-200 font-medium">Target Harian Aktif</div>
-                        <div class="text-lg font-bold font-mono text-white mt-0.5">${fmt(targetRate)} <span class="text-xs font-sans font-normal text-sky-200">FA/hr</span></div>
+                        <div class="text-[11px] text-slate-400 font-medium">Target Harian Aktif</div>
+                        <div class="text-lg font-bold font-mono text-slate-100 mt-0.5">${fmt(targetRate)} <span class="text-xs font-sans font-normal text-slate-400">FA/hr</span></div>
                     </div>
                     <div class="module-subpanel-grad rounded-xl p-3">
-                        <div class="text-[11px] text-sky-200 font-medium">Rata-Rata Realisasi</div>
-                        <div class="text-lg font-bold font-mono text-white mt-0.5">${avgActual.toFixed(1).replace('.', ',')} <span class="text-xs font-sans font-normal text-sky-200">FA/hr</span></div>
+                        <div class="text-[11px] text-slate-400 font-medium">Rata-Rata Realisasi</div>
+                        <div class="text-lg font-bold font-mono text-slate-100 mt-0.5">${avgActual.toFixed(1).replace('.', ',')} <span class="text-xs font-sans font-normal text-slate-400">FA/hr</span></div>
                     </div>
                     <div class="module-subpanel-grad rounded-xl p-3">
-                        <div class="text-[11px] text-sky-200 font-medium">Hari Mencapai Target</div>
-                        <div class="text-lg font-bold font-mono text-white mt-0.5">${metCount} <span class="text-xs font-sans font-normal text-sky-200">/ ${activeDays} hari</span></div>
+                        <div class="text-[11px] text-slate-400 font-medium">Hari Mencapai Target</div>
+                        <div class="text-lg font-bold font-mono text-sky-300 mt-0.5">${metCount} <span class="text-xs font-sans font-normal text-slate-400">/ ${activeDays} hari</span></div>
                     </div>
                     <div class="module-subpanel-grad rounded-xl p-3">
-                        <div class="text-[11px] text-sky-200 font-medium">Total Realisasi (${MONTH_NAMES_ID[m]})</div>
-                        <div class="text-lg font-bold font-mono text-white mt-0.5">${fmt(totalActual)} <span class="text-xs font-sans font-normal text-sky-200">FA</span></div>
+                        <div class="text-[11px] text-slate-400 font-medium">Total Realisasi (${MONTH_NAMES_ID[m]})</div>
+                        <div class="text-lg font-bold font-mono text-slate-100 mt-0.5">${fmt(totalActual)} <span class="text-xs font-sans font-normal text-slate-400">FA</span></div>
                     </div>
                 `;
             }
@@ -1677,7 +1651,7 @@
             const tbl = document.getElementById('tableDailyVsTarget');
             if (tbl) {
                 tbl.innerHTML = `
-                    <thead class="sticky top-0 bg-blue-900 border-b border-blue-700 text-[10px] uppercase text-sky-200">
+                    <thead class="sticky top-0 bg-[#182336] border-b border-slate-700 text-[10px] uppercase text-slate-300">
                         <tr>
                             <th class="px-2.5 py-2 text-left">Tgl</th>
                             <th class="px-2.5 py-2 text-right">Hasil</th>
@@ -1685,32 +1659,32 @@
                             <th class="px-2.5 py-2 text-right">Selisih</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-blue-800/80 bg-blue-950">
+                    <tbody class="divide-y divide-slate-800/80 bg-[#121A26]">
                         ${dayVals.map((v, idx) => {
                             const diff = v - targetRate;
                             const met = v >= targetRate && targetRate > 0;
                             return `<tr class="hover:bg-cardHover">
-                                <td class="px-2.5 py-1 font-mono text-sky-100">${idx + 1}</td>
-                                <td class="px-2.5 py-1 text-right font-mono font-semibold text-white">${fmt(v)}</td>
-                                <td class="px-2.5 py-1 text-right font-mono text-sky-200">${fmt(targetRate)}</td>
-                                <td class="px-2.5 py-1 text-right font-mono ${met ? 'text-sky-200 font-semibold' : 'text-rose-300'}">${diff >= 0 ? '+' : ''}${fmt(diff)}</td>
+                                <td class="px-2.5 py-1 font-mono text-slate-300">${idx + 1}</td>
+                                <td class="px-2.5 py-1 text-right font-mono font-semibold text-slate-100">${fmt(v)}</td>
+                                <td class="px-2.5 py-1 text-right font-mono text-slate-400">${fmt(targetRate)}</td>
+                                <td class="px-2.5 py-1 text-right font-mono ${met ? 'text-sky-300 font-semibold' : 'text-rose-300/90'}">${diff >= 0 ? '+' : ''}${fmt(diff)}</td>
                             </tr>`;
                         }).join('')}
                     </tbody>
-                    <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                    <tfoot class="sticky bottom-0 bg-[#182336] border-t border-slate-700 font-bold text-slate-100">
                         <tr>
                             <td class="px-2.5 py-2">Total</td>
                             <td class="px-2.5 py-2 text-right font-mono text-white">${fmt(totalActual)}</td>
-                            <td class="px-2.5 py-2 text-right font-mono text-sky-200">${fmt(targetRate * 31)}</td>
-                            <td class="px-2.5 py-2 text-right font-mono text-white">${fmt(totalActual - targetRate * 31)}</td>
+                            <td class="px-2.5 py-2 text-right font-mono text-slate-300">${fmt(targetRate * 31)}</td>
+                            <td class="px-2.5 py-2 text-right font-mono text-slate-100">${fmt(totalActual - targetRate * 31)}</td>
                         </tr>
                     </tfoot>
                 `;
             }
 
             const dayLabels = Array.from({ length: 31 }, (_, i) => String(i + 1));
-            const barColors = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#3B82F6' : '#1D4ED8');
-            const barBorders = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#BAE6FD' : '#60A5FA');
+            const barColors = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#4A78B5' : '#233754');
+            const barBorders = dayVals.map(v => (v >= targetRate && targetRate > 0) ? '#7AA2D6' : '#3B567D');
             const targetLineSeries = new Array(31).fill(targetRate);
 
             upsertChart('dailyTarget', 'chartDailyTarget', {
@@ -1722,7 +1696,7 @@
                             type: 'line',
                             label: 'Target Harian',
                             data: targetLineSeries,
-                            borderColor: '#BAE6FD',
+                            borderColor: '#94B8E8',
                             borderWidth: 2,
                             borderDash: [5, 5],
                             pointRadius: 0,
@@ -1748,22 +1722,22 @@
                         legend: { display: false },
                         datalabels: { display: false },
                         tooltip: {
-                            backgroundColor: '#172554',
-                            titleColor: '#FFFFFF',
-                            bodyColor: '#DBEAFE',
-                            borderColor: '#60A5FA',
+                            backgroundColor: '#131C2B',
+                            titleColor: '#F1F5F9',
+                            bodyColor: '#CBD5E1',
+                            borderColor: '#334E73',
                             borderWidth: 1
                         }
                     },
                     scales: {
                         x: {
-                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
-                            grid: { color: 'rgba(96, 165, 250, 0.2)' }
+                            ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
                         },
                         y: {
                             beginAtZero: true,
-                            ticks: { color: '#DBEAFE', font: { size: 10, weight: '500' } },
-                            grid: { color: 'rgba(96, 165, 250, 0.2)' }
+                            ticks: { color: '#94A3B8', font: { size: 10, weight: '500' } },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
                         }
                     }
                 }
@@ -1829,48 +1803,48 @@
 
             let bodyHtml = '';
             if (latestPendingPivotRows.length === 0) {
-                bodyHtml = `<tr><td colspan="${activeAreas.length + 3}" class="px-6 py-8 text-center text-sky-200 bg-blue-950">Tidak ada data Pending Status 2 pada filter aktif.</td></tr>`;
+                bodyHtml = `<tr><td colspan="${activeAreas.length + 3}" class="px-6 py-8 text-center text-slate-400 bg-[#121A26]">Tidak ada data Pending Status 2 pada filter aktif.</td></tr>`;
             } else {
                 bodyHtml = latestPendingPivotRows.map((item, idx) => {
                     const pct = grandTotal > 0 ? ((item.total / grandTotal) * 100).toFixed(1).replace('.', ',') : '0,0';
                     const safeLabel = item.label.replace(/'/g, "\\'");
                     const areaTds = activeAreas.map(a => {
                         const v = item.areaCounts[a] || 0;
-                        return `<td class="px-3 py-2 text-right font-mono ${v > 0 ? 'text-white' : 'text-blue-400/50'}">${v === 0 ? '-' : fmt(v)}</td>`;
+                        return `<td class="px-3 py-2 text-right font-mono ${v > 0 ? 'text-slate-100' : 'text-slate-600'}">${v === 0 ? '-' : fmt(v)}</td>`;
                     }).join('');
 
-                    return `<tr class="border-b border-blue-800/80 hover:bg-cardHover transition-colors bg-blue-950">
-                        <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-white border-r border-blue-700 min-w-[240px]">
-                            <button type="button" onclick="drillDownPendingStatus2('${safeLabel}')" title="Lihat detail baris Pending Status 2 ini" class="text-left hover:text-sky-200 transition flex items-center gap-2">
-                                <span class="text-[10px] font-mono text-sky-300 w-5 shrink-0">${idx + 1}.</span>
+                    return `<tr class="border-b border-slate-800/80 hover:bg-cardHover transition-colors bg-[#121A26]">
+                        <td class="sticky-col-left px-3.5 py-2 font-sans font-medium text-slate-100 border-r border-slate-700 min-w-[240px]">
+                            <button type="button" onclick="drillDownPendingStatus2('${safeLabel}')" title="Lihat detail baris Pending Status 2 ini" class="text-left hover:text-sky-300 transition flex items-center gap-2">
+                                <span class="text-[10px] font-mono text-slate-400 w-5 shrink-0">${idx + 1}.</span>
                                 <span>${item.label}</span>
                             </button>
                         </td>
                         ${areaTds}
-                        <td class="px-3 py-2 text-right font-mono font-bold text-white bg-blue-900">${fmt(item.total)}</td>
-                        <td class="px-3 py-2 text-right font-mono text-sky-200">${pct}%</td>
+                        <td class="px-3 py-2 text-right font-mono font-bold text-slate-100 bg-[#172233]">${fmt(item.total)}</td>
+                        <td class="px-3 py-2 text-right font-mono text-slate-300">${pct}%</td>
                     </tr>`;
                 }).join('');
             }
 
-            const footerTds = activeAreas.map(a => `<td class="px-3 py-2.5 text-right font-mono text-white">${fmt(colTotals[a])}</td>`).join('');
+            const footerTds = activeAreas.map(a => `<td class="px-3 py-2.5 text-right font-mono text-slate-100">${fmt(colTotals[a])}</td>`).join('');
 
             table.innerHTML = `
-                <thead class="sticky top-0 z-10 bg-blue-900 border-b border-blue-700">
-                    <tr class="text-[11px] uppercase tracking-wider text-sky-200">
-                        <th class="sticky-col-left px-3.5 py-2.5 text-left font-semibold text-white border-r border-blue-700 min-w-[240px]">Pending Status 2</th>
+                <thead class="sticky top-0 z-10 bg-[#182336] border-b border-slate-700">
+                    <tr class="text-[11px] uppercase tracking-wider text-slate-300">
+                        <th class="sticky-col-left px-3.5 py-2.5 text-left font-semibold text-slate-100 border-r border-slate-700 min-w-[240px]">Pending Status 2</th>
                         ${areaThs}
-                        <th class="px-3 py-2.5 text-right font-semibold text-white whitespace-nowrap">Grand Total</th>
-                        <th class="px-3 py-2.5 text-right font-semibold text-sky-200 whitespace-nowrap">Share</th>
+                        <th class="px-3 py-2.5 text-right font-semibold text-slate-100 whitespace-nowrap">Grand Total</th>
+                        <th class="px-3 py-2.5 text-right font-semibold text-slate-300 whitespace-nowrap">Share</th>
                     </tr>
                 </thead>
                 <tbody>${bodyHtml}</tbody>
-                <tfoot class="sticky bottom-0 bg-blue-900 border-t border-blue-600 font-bold text-white">
+                <tfoot class="sticky bottom-0 bg-[#182336] border-t border-slate-700 font-bold text-slate-100">
                     <tr>
-                        <td class="sticky-col-left px-3.5 py-2.5 border-r border-blue-700">Grand Total</td>
+                        <td class="sticky-col-left px-3.5 py-2.5 border-r border-slate-700">Grand Total</td>
                         ${footerTds}
                         <td class="px-3 py-2.5 text-right font-mono text-white">${fmt(grandTotal)}</td>
-                        <td class="px-3 py-2.5 text-right font-mono text-sky-200">100%</td>
+                        <td class="px-3 py-2.5 text-right font-mono text-slate-300">100%</td>
                     </tr>
                 </tfoot>
             `;
@@ -2025,30 +1999,30 @@
             if (!tbody) return;
 
             if (pageRows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="14" class="px-6 py-10 text-center text-sky-200 bg-blue-950">Tidak ada data yang cocok dengan filter aktif.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="14" class="px-6 py-10 text-center text-slate-400 bg-[#121A26]">Tidak ada data yang cocok dengan filter aktif.</td></tr>`;
             } else {
                 tbody.innerHTML = pageRows.map(r => {
-                    let badgeCls = 'bg-blue-800 text-white border-sky-300';
-                    if (r.status === 'Selesai Dikerjakan') badgeCls = 'bg-blue-600 text-white border-sky-200';
-                    else if (r.status === 'Canceled') badgeCls = 'bg-rose-900 text-rose-100 border-rose-400';
+                    let badgeCls = 'bg-slate-800 text-amber-200 border-slate-600';
+                    if (r.status === 'Selesai Dikerjakan') badgeCls = 'bg-[#24344D] text-sky-200 border-slate-500';
+                    else if (r.status === 'Canceled') badgeCls = 'bg-rose-950/80 text-rose-200 border-rose-800';
 
                     const hasPending = r.pendingStatus2 && r.pendingStatus2 !== '-';
 
-                    return `<tr class="hover:bg-cardHover transition-colors bg-blue-950">
-                        <td class="px-3.5 py-2 font-mono font-semibold text-sky-200 whitespace-nowrap">${r.faId}</td>
-                        <td class="px-3.5 py-2 font-mono text-sky-100 whitespace-nowrap">${r.nomen || '-'}</td>
-                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${r.entity}</td>
-                        <td class="px-3.5 py-2 text-sky-100">${r.address}</td>
+                    return `<tr class="hover:bg-cardHover transition-colors bg-[#121A26]">
+                        <td class="px-3.5 py-2 font-mono font-semibold text-sky-300 whitespace-nowrap">${r.faId}</td>
+                        <td class="px-3.5 py-2 font-mono text-slate-300 whitespace-nowrap">${r.nomen || '-'}</td>
+                        <td class="px-3.5 py-2 font-medium text-slate-100 whitespace-nowrap">${r.entity}</td>
+                        <td class="px-3.5 py-2 text-slate-300">${r.address}</td>
                         <td class="px-3.5 py-2 text-center whitespace-nowrap">${buildGmapButton(r)}</td>
-                        <td class="px-3.5 py-2 text-sky-200 font-medium whitespace-nowrap">${r.pm || '-'}</td>
-                        <td class="px-3.5 py-2 font-medium text-white whitespace-nowrap">${r.area}</td>
-                        <td class="px-3.5 py-2 text-sky-100 whitespace-nowrap">${r.subkon}</td>
+                        <td class="px-3.5 py-2 text-slate-300 font-medium whitespace-nowrap">${r.pm || '-'}</td>
+                        <td class="px-3.5 py-2 font-medium text-slate-100 whitespace-nowrap">${r.area}</td>
+                        <td class="px-3.5 py-2 text-slate-300 whitespace-nowrap">${r.subkon}</td>
                         <td class="px-3.5 py-2 whitespace-nowrap"><span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${badgeCls}">${r.status}</span></td>
-                        <td class="px-3.5 py-2 font-mono text-sky-100 whitespace-nowrap">${r.periode}</td>
-                        <td class="px-3.5 py-2 font-mono text-sky-200 whitespace-nowrap">${r.recDt}</td>
-                        <td class="px-3.5 py-2 font-mono text-white whitespace-nowrap">${r.workDt}</td>
-                        <td class="px-3.5 py-2 text-sky-100 whitespace-nowrap">${r.mingguan}</td>
-                        <td class="px-3.5 py-2 ${hasPending ? 'text-white font-semibold' : 'text-blue-400/60'}">${r.pendingStatus2 || '-'}</td>
+                        <td class="px-3.5 py-2 font-mono text-slate-300 whitespace-nowrap">${r.periode}</td>
+                        <td class="px-3.5 py-2 font-mono text-slate-300 whitespace-nowrap">${r.recDt}</td>
+                        <td class="px-3.5 py-2 font-mono text-slate-100 whitespace-nowrap">${r.workDt}</td>
+                        <td class="px-3.5 py-2 text-slate-300 whitespace-nowrap">${r.mingguan}</td>
+                        <td class="px-3.5 py-2 ${hasPending ? 'text-amber-200/90 font-semibold' : 'text-slate-600'}">${r.pendingStatus2 || '-'}</td>
                     </tr>`;
                 }).join('');
             }
